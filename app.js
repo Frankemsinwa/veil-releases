@@ -168,3 +168,10 @@
     run();
   }
 })();
+
+// close mobile menu with Escape
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var nav = document.getElementById("nav"), t = document.getElementById("navToggle");
+  if (nav && nav.classList.contains("open")) { nav.classList.remove("open"); if (t) { t.setAttribute("aria-expanded", "false"); t.focus(); } }
+});

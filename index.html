@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Veil | Privacy gateway for AI coding tools and chat apps</title>
-  <meta name="description" content="Veil runs on your computer and removes API keys, credentials and personal data from prompts before they reach OpenAI, Anthropic or Google, then puts the real values back in the reply. Works with Codex, Cursor, Claude Code and ChatGPT." />
+  <title>Veil | Stop secrets and personal data leaking into AI tools</title>
+  <meta name="description" content="Veil runs on your computer and stops passwords, API keys and personal data from reaching OpenAI, Anthropic or Google, then puts the real values back in the reply. Works with Codex, Cursor, Claude Code and ChatGPT. Manage every computer from a self-hosted console." />
+  <link rel="canonical" href="https://frankemsinwa.github.io/veil-releases/" />
   <meta name="theme-color" content="#060708" />
   <meta property="og:title" content="Veil | Use any AI. Keep every secret on your machine." />
   <meta property="og:description" content="A local privacy gateway for Codex, Cursor, Claude Code, ChatGPT and more. Secrets are blocked, personal data is swapped for placeholders, and the real values return in the reply." />
-  <meta property="og:image" content="assets/app-overview.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://frankemsinwa.github.io/veil-releases/" />
+  <meta property="og:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,20 +23,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="Veil home">
         <img src="assets/veil-mark.png" alt="" width="34" height="34" />
-        Veil <small>v0.2</small>
+        Veil <small>v0.3</small>
       </a>
-      <nav class="nav-links" aria-label="Main">
+      <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#developers">Developers</a>
-        <a href="#security">Security</a>
+        <a href="#console">Console</a>
         <a href="#compare">Compare</a>
         <a href="#pricing">Pricing</a>
+        <a href="trust.html">Trust</a>
         <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
       </nav>
       <div class="nav-cta">
@@ -38,21 +47,21 @@
           GitHub
         </a>
         <a class="btn btn-primary btn-sm" href="download.html">Download</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" id="navToggle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <a class="pill reveal" href="#developers"><span class="dot"></span><b>New</b> OpenAI Codex support, for API keys and ChatGPT sign-in</a>
+          <a class="pill reveal" href="#console"><span class="dot"></span><b>New</b> Veil Console: manage every computer from one dashboard</a>
           <h1 class="reveal reveal-d1"><span class="grad">Use any AI.</span><br /><span class="grad">Keep every secret</span> <span class="accent">on your machine.</span></h1>
-          <p class="lede reveal reveal-d2">Veil is a privacy gateway that runs on your computer. It stops API keys and credentials from reaching AI providers, swaps personal data for placeholders, and puts the real values back in the reply, so your tools keep working.</p>
+          <p class="lede reveal reveal-d2">Veil runs on your computer and checks everything your AI tools send. Passwords and API keys are stopped. Names, emails and card numbers are swapped for safe stand-ins, and the real values are put back in the answer, so your tools keep working.</p>
           <div class="hero-actions reveal reveal-d3">
             <a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3V5.1Zm0 13.8 7.4 1.1v-7H3v5.9Zm8.3 1.2L21 21.5V13h-9.7v7.1Zm0-16.2V11H21V2.5l-9.7 1.4Z"/></svg>
@@ -62,8 +71,8 @@
           </div>
           <div class="hero-meta reveal reveal-d3">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Inspection runs on 127.0.0.1</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fail-closed by default</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checked on your computer, never in our cloud</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>If anything goes wrong, nothing is sent</span>
           </div>
         </div>
 
@@ -106,13 +115,13 @@
     </section>
 
     <!-- METRICS -->
-    <section class="section" style="padding-top: 48px" aria-label="Key numbers">
+    <section class="section" data-pt="sm" aria-label="Key numbers">
       <div class="container">
         <div class="metrics reveal">
-          <div class="metric"><div class="metric-value">48</div><div class="metric-label">Validated secret and PII types</div><div class="metric-note">Checksums and context, not just regex</div></div>
-          <div class="metric"><div class="metric-value">&lt;0.1<small>ms</small></div><div class="metric-label">Average scan per prompt</div><div class="metric-note">Measured on the release benchmark</div></div>
-          <div class="metric"><div class="metric-value">0<small>bytes</small></div><div class="metric-label">Prompt text sent to Veil</div><div class="metric-note">There is no Veil inspection cloud</div></div>
-          <div class="metric"><div class="metric-value">13</div><div class="metric-label">Coding tools and chat apps</div><div class="metric-note">One-click connect, auto config backup</div></div>
+          <div class="metric"><div class="metric-value">48</div><div class="metric-label">Kinds of secrets and personal data</div><div class="metric-note">Each one double-checked to avoid false alarms</div></div>
+          <div class="metric"><div class="metric-value">&lt;0.1<small>ms</small></div><div class="metric-label">Average check per message</div><div class="metric-note">You will not notice it</div></div>
+          <div class="metric"><div class="metric-value">0<small>bytes</small></div><div class="metric-label">Of your text sent to Veil</div><div class="metric-note">Everything is checked on your computer</div></div>
+          <div class="metric"><div class="metric-value">13</div><div class="metric-label">Coding tools and chat apps</div><div class="metric-note">Connect each one with a single click</div></div>
         </div>
       </div>
     </section>
@@ -123,24 +132,24 @@
         <div class="section-head center reveal">
           <span class="eyebrow">How it works</span>
           <h2 class="h-section">What happens the moment you hit send</h2>
-          <p class="lede">Veil sits between your AI tool and the provider, on the same computer. Every request goes through four steps, and if any step fails the request does not leave.</p>
+          <p class="lede">Veil sits between your AI tool and the AI company, on your own computer. Every message goes through four quick steps. If any step fails, the message is not sent.</p>
         </div>
         <div class="pipeline">
-          <div class="step reveal"><span class="step-n">01</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Inspect</h3><p>Prompts, system instructions and tool outputs, including file contents your agent just read, are scanned locally.</p></div>
-          <div class="step reveal reveal-d1"><span class="step-n">02</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/></svg></div><h3>Decide</h3><p>Your policy chooses per finding: block live credentials, redact personal data, allow clean prompts. IT can lock it.</p></div>
-          <div class="step reveal reveal-d2"><span class="step-n">03</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Replace</h3><p>Values become placeholders such as <code>[EMAIL_001]</code>. Originals stay in memory only, encrypted with AES-256-GCM.</p></div>
-          <div class="step reveal reveal-d3"><span class="step-n">04</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Restore</h3><p>Placeholders are swapped back in the reply, even mid-stream, so code your agent writes still uses the real values.</p></div>
+          <div class="step reveal"><span class="step-n">01</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Check</h3><p>Everything is read on your computer: what you typed, hidden instructions, and files your coding agent just opened.</p></div>
+          <div class="step reveal reveal-d1"><span class="step-n">02</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/></svg></div><h3>Decide</h3><p>Your rules decide what happens. Live keys are blocked, personal data is hidden and normal messages pass straight through.</p></div>
+          <div class="step reveal reveal-d2"><span class="step-n">03</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Hide</h3><p>Private values become stand-ins like <code>[EMAIL_001]</code>. The real ones stay locked in your computer's memory and are never saved.</p></div>
+          <div class="step reveal reveal-d3"><span class="step-n">04</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Restore</h3><p>When the answer comes back, Veil puts the real values back in, even while it is still typing, so the result is ready to use.</p></div>
         </div>
       </div>
     </section>
 
     <!-- LIVE DEMO -->
-    <section class="section" id="demo" style="padding-top: 0">
+    <section class="section" id="demo" data-pt="0">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Try it</span>
           <h2 class="h-section">Paste something you would never send</h2>
-          <p class="lede">This demo runs a small subset of Veil's detectors inside your browser. Nothing you type here is uploaded anywhere.</p>
+          <p class="lede">This demo runs a few of Veil's checks inside your browser. Nothing you type here is uploaded.</p>
         </div>
         <div class="demo reveal">
           <div class="demo-pane">
@@ -154,9 +163,9 @@
             </div>
           </div>
           <div class="demo-pane">
-            <div class="demo-label"><span>What the AI provider receives</span><span class="count" id="demoCount">0 items protected</span></div>
+            <div class="demo-label"><span>What the AI company receives</span><span class="count" id="demoCount">0 items protected</span></div>
             <div class="demo-out" id="demoOut" aria-live="polite"></div>
-            <p class="demo-note">The desktop app adds checksum validation, entropy scoring, custom dictionaries and on-device similarity matching on top of these patterns.</p>
+            <p class="demo-note">The real app adds many more checks, including your own word lists and matching against documents you mark as confidential.</p>
           </div>
         </div>
       </div>
@@ -170,11 +179,11 @@
         <div class="section-head reveal">
           <span class="eyebrow">Built for developers</span>
           <h2 class="h-section">Covers the coding agents, not just the chat box</h2>
-          <p class="lede">Most AI data-protection tools start in the browser. Developers leak secrets through agents that read files and run shell commands. Veil connects to them directly.</p>
+          <p class="lede">Most AI protection tools only watch the browser. But developers leak keys through coding agents that open files and run commands. Veil plugs into those agents directly.</p>
         </div>
         <div class="bento">
           <article class="card span-4 reveal">
-            <span class="kicker">New in 0.2.1</span>
+            <span class="kicker">OpenAI Codex</span>
             <h3>OpenAI Codex, both sign-in modes</h3>
             <p>One click writes <code>openai_base_url</code> to your Codex config. API-key sessions go to api.openai.com and ChatGPT sign-in sessions go to chatgpt.com. A credential is only ever sent to the service that issued it. Tool outputs, which is where file contents travel, are inspected too.</p>
             <div class="code">
@@ -216,12 +225,12 @@
     </section>
 
     <!-- COVERAGE -->
-    <section class="section" style="padding-top: 0">
+    <section class="section" data-pt="0">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Detection coverage</span>
-          <h2 class="h-section">48 types, each with a validator</h2>
-          <p class="lede">Card numbers pass Luhn and issuer checks. IBANs pass mod-97. Nigerian NIN and BVN need surrounding context. Placeholders, UUIDs, git hashes and documentation samples are ignored.</p>
+          <h2 class="h-section">48 kinds of sensitive data, each double-checked</h2>
+          <p class="lede">Every match is double-checked before Veil acts. Card numbers must pass the bank checksum, IBANs must be valid and Nigerian NIN and BVN need nearby words that confirm them. Example values from documentation are ignored.</p>
         </div>
         <div class="coverage reveal">
           <div class="cov"><h3>AI provider keys <span>6</span></h3><p>OpenAI, Anthropic, OpenRouter, Groq, xAI, Hugging Face</p></div>
@@ -243,63 +252,87 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Security architecture</span>
-          <h2 class="h-section">Designed to be audited, with the limits written down</h2>
-          <p class="lede">A security tool earns trust by saying what it does not protect against. Every control below links to the published threat model.</p>
+          <h2 class="h-section">Built to be checked, with the limits written down</h2>
+          <p class="lede">A security tool earns trust by being honest about what it cannot do. Each protection below lists its limit, and the full details are in our published threat model.</p>
         </div>
         <div class="sec-grid">
-          <div class="sec reveal"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Local by design</h3><p>The gateway binds to loopback, rejects foreign Host headers and cross-origin writes, and never sends prompt text to a Veil server.</p><p class="limit"><b>Limit:</b> other programs on the same computer can still call it.</p></div>
-          <div class="sec reveal reveal-d1"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Fail-closed pipeline</h3><p>If a detector errors, times out or cannot decode a body, the request is held back instead of forwarded.</p><p class="limit"><b>Limit:</b> detection is pattern and similarity based, so misses are possible.</p></div>
-          <div class="sec reveal reveal-d2"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>RAM-only placeholder vault</h3><p>Original values are encrypted with per-session AES-256-GCM keys and expire after 30 minutes. They are never written to disk.</p><p class="limit"><b>Limit:</b> process memory is readable by malware running as you.</p></div>
-          <div class="sec reveal"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M8.5 11.5 7 21l5-3 5 3-1.5-9.5"/></svg></div><h3>Name-constrained certificate</h3><p>The optional system proxy uses a device-unique root with critical X.509 name constraints, so it can only vouch for AI provider domains.</p><p class="limit"><b>Limit:</b> it can still impersonate those AI domains if stolen. Rotate any time.</p></div>
-          <div class="sec reveal reveal-d1"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6M9 12h6M9 17h3"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><h3>Tamper-evident receipts</h3><p>Each decision is HMAC-chained with a per-install key and a signed head anchor. Edits, deletions and truncation are detected.</p><p class="limit"><b>Limit:</b> forward to a SIEM for evidence that lives off the device.</p></div>
-          <div class="sec reveal reveal-d2"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></div><h3>Reproducible releases</h3><p>Every build comes from tagged source on GitHub Actions, gated by tests and the detection benchmark, with SHA-256 checksums and a CycloneDX SBOM.</p><p class="limit"><b>Limit:</b> current builds are not Authenticode-signed yet.</p></div>
+          <div class="sec reveal"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Stays on your computer</h3><p>Veil only accepts connections from your own computer, refuses requests from websites, and never sends your text to a Veil server.</p><p class="limit"><b>Limit:</b> other programs on the same computer can still call it.</p></div>
+          <div class="sec reveal reveal-d1"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Safe when something breaks</h3><p>If a check crashes, takes too long or cannot read a message, the message is held back instead of sent.</p><p class="limit"><b>Limit:</b> no detector is perfect, so an unusual secret can be missed.</p></div>
+          <div class="sec reveal reveal-d2"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Real values never saved</h3><p>Hidden values are encrypted in memory (AES-256) and wiped after 30 minutes. They are never written to disk.</p><p class="limit"><b>Limit:</b> malware already running on your account could read memory.</p></div>
+          <div class="sec reveal"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M8.5 11.5 7 21l5-3 5 3-1.5-9.5"/></svg></div><h3>Certificate that only works for AI sites</h3><p>For browser protection, Veil creates a certificate unique to your computer that is technically limited to AI websites, so it cannot be used for your bank or email.</p><p class="limit"><b>Limit:</b> if stolen, it could still be misused for those AI sites. Replace it any time.</p></div>
+          <div class="sec reveal reveal-d1"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6M9 12h6M9 17h3"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><h3>Records that show tampering</h3><p>Every decision gets a signed record linked to the one before it, like a chain. If anyone edits or deletes a record, the chain breaks and Veil reports it.</p><p class="limit"><b>Limit:</b> keep a copy in the Veil Console or your SIEM for proof stored off the computer.</p></div>
+          <div class="sec reveal reveal-d2"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></div><h3>Open build process</h3><p>Every release is built automatically by GitHub from tagged source code, must pass all tests first, and ships with checksums and a full list of components (SBOM).</p><p class="limit"><b>Limit:</b> installers are not code-signed yet, so Windows may show a warning.</p></div>
         </div>
-        <p class="reveal" style="margin-top: 28px"><a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Read the threat model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <p class="reveal sec-links"><a class="link-arrow" href="trust.html">Visit the Trust center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Read the threat model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- EDGE -->
+    <section class="section" id="edge">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Why Veil</span>
+          <h2 class="h-section">Five things you only get together with Veil</h2>
+          <p class="lede">Each one exists somewhere else. As far as we can find, no other product offers all five in one install.</p>
+        </div>
+        <div class="edge-grid">
+          <div class="edge reveal"><span class="edge-n">01</span><h3>Your text never leaves your computer</h3><p>Checks happen on the computer itself. There is no Veil cloud to trust, breach or subpoena.</p></div>
+          <div class="edge reveal reveal-d1"><span class="edge-n">02</span><h3>Answers still make sense</h3><p>Other tools cut data out and leave the AI confused. Veil puts the real values back, so code and emails come out ready to use.</p></div>
+          <div class="edge reveal reveal-d2"><span class="edge-n">03</span><h3>Made for coding agents</h3><p>Codex, Cursor, Claude Code and more connect in one click, including the files and tool results they send behind the scenes.</p></div>
+          <div class="edge reveal"><span class="edge-n">04</span><h3>A console you own</h3><p>Manage every computer from a dashboard on your own server. It only ever sees counts and data types, never what people typed.</p></div>
+          <div class="edge reveal reveal-d1"><span class="edge-n">05</span><h3>Proof nobody can quietly edit</h3><p>Every record is linked to the last. If records are deleted on any computer, the console raises an alert, which gives auditors evidence they can trust.</p></div>
+          <div class="edge edge-cta reveal reveal-d2"><h3>Free to start, fair to scale</h3><p>Download it today without talking to sales. Plans are listed on this page.</p><a class="btn btn-primary" href="download.html">Download free</a></div>
+        </div>
       </div>
     </section>
 
     <!-- COMPARE -->
-    <section class="section" id="compare" style="padding-top: 0">
+    <section class="section" id="compare" data-pt="0">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">How Veil compares</span>
-          <h2 class="h-section">Different shape, different strengths</h2>
-          <p class="lede">The established platforms are built for central security teams and cloud consoles. Veil is built for the developer's machine. Here is an honest side-by-side, based on each vendor's public material.</p>
+          <h2 class="h-section">Different design, different strengths</h2>
+          <p class="lede">The big platforms send your data to their cloud to be checked. Veil checks it on your own computer, and now gives your company a console you host yourself. Here is an honest side-by-side, based on each vendor's public pages.</p>
         </div>
         <div class="compare-wrap reveal">
           <table class="compare">
             <thead><tr><th scope="col">Capability</th><th scope="col" class="veil">Veil</th><th scope="col">Nightfall</th><th scope="col">Prompt Security (SentinelOne)</th><th scope="col">Lakera Guard (Check Point)</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Where prompts are inspected</th>
-                <td class="veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>On your device. No vendor cloud in the path.</td>
-                <td>Browser plugin and endpoint agent managed from the Nightfall platform <sup><a href="#src1">1</a></sup></td>
-                <td>Agent, browser extensions and MCP gateway, managed in SentinelOne Singularity <sup><a href="#src3">3</a></sup></td>
-                <td>Hosted API; self-hosting on Enterprise <sup><a href="#src5">5</a></sup></td></tr>
-              <tr><th scope="row">Real values restored in the AI reply</th>
-                <td class="veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes, including streamed replies</td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Redacts or blocks; restore not documented <sup><a href="#src1">1</a></sup></td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Redacts and sanitizes; restore not documented <sup><a href="#src4">4</a></sup></td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Returns a verdict to your app <sup><a href="#src5">5</a></sup></td></tr>
+              <tr><th scope="row">Where your messages are checked</th>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>On your computer. Never in a vendor cloud.</td>
+                <td data-label="Nightfall">Browser plugin and endpoint agent, run from the Nightfall cloud platform <sup><a href="#src1">1</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)">Agent, browser extensions and MCP gateway, run from SentinelOne Singularity <sup><a href="#src3">3</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)">Hosted API; self-hosting on Enterprise <sup><a href="#src5">5</a></sup></td></tr>
+              <tr><th scope="row">Real values put back in the AI answer</th>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes, even while the answer is streaming</td>
+                <td data-label="Nightfall"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Hides or blocks; putting values back is not documented <sup><a href="#src1">1</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Hides and cleans; putting values back is not documented <sup><a href="#src4">4</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Returns a pass or fail verdict to your app <sup><a href="#src5">5</a></sup></td></tr>
               <tr><th scope="row">AI coding tools</th>
-                <td class="veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Codex, Cursor, Claude Code, Continue, Aider, OpenCode, Antigravity</td>
-                <td><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Cursor, Claude Code and VS Code hooks in Premier <sup><a href="#src1">1</a></sup></td>
-                <td><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>GitHub Copilot, Cursor, Claude Code <sup><a href="#src4">4</a></sup></td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>An API you build into your own apps <sup><a href="#src5">5</a></sup></td></tr>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Codex, Cursor, Claude Code, Continue, Aider, OpenCode, Antigravity</td>
+                <td data-label="Nightfall"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Cursor, Claude Code and VS Code hooks in Premier <sup><a href="#src1">1</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>GitHub Copilot, Cursor, Claude Code <sup><a href="#src4">4</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>An API you build into your own apps <sup><a href="#src5">5</a></sup></td></tr>
+              <tr><th scope="row">Central console for many computers</th>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>New.</b> Yes, and it runs on <b>your</b> server. Only counts and data types reach it, never your text</td>
+                <td data-label="Nightfall"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes, in the Nightfall cloud <sup><a href="#src1">1</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes, in the SentinelOne cloud <sup><a href="#src3">3</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Dashboards in the Lakera cloud <sup><a href="#src5">5</a></sup></td></tr>
               <tr><th scope="row">Published pricing</th>
-                <td class="veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Free plan; Pro $20 a month, on this page</td>
-                <td><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Annual per-user contracts; AWS Marketplace lists $195 to $275 per user per year <sup><a href="#src2">2</a></sup></td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>No public price list <sup><a href="#src4">4</a></sup></td>
-                <td><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Free 10k requests a month, then a quote <sup><a href="#src5">5</a></sup></td></tr>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Free plan; Pro $20 a month, on this page</td>
+                <td data-label="Nightfall"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Annual per-user contracts; AWS Marketplace lists $195 to $275 per user per year <sup><a href="#src2">2</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>No public price list <sup><a href="#src4">4</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Free 10k requests a month, then a quote <sup><a href="#src5">5</a></sup></td></tr>
               <tr><th scope="row">Start without a sales call</th>
-                <td class="veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Download and run</td>
-                <td><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>7-day proof of value with their team <sup><a href="#src1">1</a></sup></td>
-                <td><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Through SentinelOne sales <sup><a href="#src4">4</a></sup></td>
-                <td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Free sign-up <sup><a href="#src5">5</a></sup></td></tr>
-              <tr><th scope="row">Central fleet console and SOC 2 report</th>
-                <td class="veil"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Managed policy, MSI and SIEM export today; hosted console and SOC 2 not yet</td>
-                <td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes</td>
-                <td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes</td>
-                <td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Dashboards; SOC 2 listed <sup><a href="#src5">5</a></sup></td></tr>
+                <td class="veil" data-label="Veil"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Download and run</td>
+                <td data-label="Nightfall"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>7-day proof of value with their team <sup><a href="#src1">1</a></sup></td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Through SentinelOne sales <sup><a href="#src4">4</a></sup></td>
+                <td data-label="Lakera Guard (Check Point)"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Free sign-up <sup><a href="#src5">5</a></sup></td></tr>
+              <tr><th scope="row">SOC 2 report</th>
+                <td class="veil" data-label="Veil"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>Not yet. An independent audit is planned. See how Veil supports your audit in our <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness map</a></td>
+                <td data-label="Nightfall"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes</td>
+                <td data-label="Prompt Security (SentinelOne)"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes</td>
+                <td data-label="Lakera Guard (Check Point)"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>SOC 2 listed <sup><a href="#src5">5</a></sup></td></tr>
             </tbody>
           </table>
         </div>
@@ -316,35 +349,62 @@
 
     <div class="container"><div class="divider"></div></div>
 
-    <!-- ENTERPRISE -->
-    <section class="section" id="enterprise">
-      <div class="container ent">
-        <div class="reveal">
-          <span class="eyebrow">For IT and security teams</span>
-          <h2 class="h-section">Roll it out like any other endpoint control</h2>
-          <p class="lede">Deploy silently, lock the policy, and send every decision to the SIEM you already run. Receipts contain metadata only, never prompt text.</p>
-          <div class="ent-list">
-            <div class="ent-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Silent MSI install</b><span>Intune, SCCM or Group Policy with <code>msiexec /i Veil.msi /qn</code></span></div></div>
-            <div class="ent-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Locked managed policy</b><span>Set from HKLM or ProgramData. Users cannot pause protection or weaken the policy.</span></div></div>
-            <div class="ent-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>SIEM export</b><span>Splunk HEC, syslog, webhook or JSONL, through a bounded queue that never slows requests.</span></div></div>
-            <div class="ent-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Evidence for audits</b><span>Supports SOC 2, ISO 27001, GDPR and NDPA controls. Certification stays your organisation's.</span></div></div>
+    <!-- CONSOLE -->
+    <section class="section" id="console">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">New in 0.3 &middot; Veil Console</span>
+          <h2 class="h-section">Every computer in your company, on one screen</h2>
+          <p class="lede">See who is protected, set the rules once for everyone, and get an alert the moment something is wrong. The console runs on your own server, so your data never comes to us.</p>
+        </div>
+        <div class="console-shot reveal">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>Veil Console, Overview</span></div>
+            <div class="window-shot"><img src="assets/console-overview.webp" alt="Veil Console overview showing 6 of 9 computers protected, secrets blocked, private values hidden, open alerts and a chart of AI requests per day" loading="lazy" width="1920" height="1200" /></div>
           </div>
-          <div class="hero-actions"><a class="btn btn-ghost" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Deployment guide</a><a class="btn btn-ghost" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/Veil.msi">Download MSI</a></div>
+          <img class="console-phone" src="assets/console-mobile.webp" alt="Veil Console on a phone" loading="lazy" width="780" height="1688" />
         </div>
-        <div class="window reveal reveal-d1">
-          <div class="window-bar"><i></i><i></i><i></i><span>Veil, Activity</span></div>
-          <div class="window-shot"><img src="assets/app-activity.webp" alt="Veil Activity screen listing blocked and protected prompts with model and reason" loading="lazy" width="1440" height="900" /></div>
+        <div class="console-grid">
+          <div class="cfeat reveal"><h3>See everything at a glance</h3><p>Which computers are protected, paused or offline, what was blocked this week and which AI services your team really uses.</p></div>
+          <div class="cfeat reveal reveal-d1"><h3>One set of rules for everyone</h3><p>Choose how strict Veil is for the whole company or per team. Changes reach every computer within a minute, and staff cannot switch them off.</p></div>
+          <div class="cfeat reveal reveal-d2"><h3>Alerts that matter</h3><p>Know when a computer stops checking in, someone pauses protection, or audit records are deleted or changed.</p></div>
+          <div class="cfeat reveal"><h3>Nothing lost when offline</h3><p>Laptops keep protecting with the last rules they received, and send their records when they reconnect.</p></div>
+          <div class="cfeat reveal reveal-d1"><h3>Evidence for auditors in one click</h3><p>Download one file with your computers, rules, alerts, who has access and every admin change. Ready for SOC 2, ISO 27001 and NDPA reviews.</p></div>
+          <div class="cfeat reveal reveal-d2"><h3>Admins and viewers</h3><p>Give your security team full control and give managers or auditors read-only access. Every change is logged.</p></div>
         </div>
+        <div class="console-deploy reveal">
+          <div>
+            <h3>Up and running in minutes</h3>
+            <ol class="deploy-steps">
+              <li>Start the console on any Linux server with one Docker command.</li>
+              <li>Create an enrollment code in the console.</li>
+              <li>Send the policy file to your computers with Intune, Group Policy or the silent MSI installer.</li>
+            </ol>
+            <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup guide</a><a class="btn btn-ghost" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Deployment guide</a></div>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>Your server</span><button type="button" data-copy="docker run -d -p 127.0.0.1:8443:8443 -v veil-console:/data ghcr.io/frankemsinwa/veil-console:latest">Copy</button></div>
+<pre><span class="c"># 1. start the console</span>
+<span class="k">docker</span> run -d -p 127.0.0.1:8443:8443 \
+  -v veil-console:/data \
+  ghcr.io/frankemsinwa/veil-console:latest
+
+<span class="c"># 2. on each computer: C:\ProgramData\Veil\policy.json</span>
+{ <span class="s">"console"</span>: { <span class="s">"url"</span>: <span class="s">"https://veil.yourcompany.com"</span>,
+                <span class="s">"enrollment_token"</span>: <span class="s">"vet_..."</span> } }</pre>
+          </div>
+        </div>
+        <p class="console-note reveal"><b>What the console receives:</b> computer name, user name, Veil version, rules in use, and for each AI request the time, AI service, result and data types found. <b>Never</b> what people typed, the values Veil hid, or the AI's answers.</p>
       </div>
     </section>
 
     <!-- PRICING -->
-    <section class="section" id="pricing" style="padding-top: 0">
+    <section class="section" id="pricing" data-pt="0">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Pricing</span>
           <h2 class="h-section">Start free. Upgrade when your team does.</h2>
-          <p class="lede">Every plan includes local inspection, streaming restore and the full detector set. Pay with card or bank transfer through Paystack.</p>
+          <p class="lede">Every plan includes all 48 checks and puts real values back in answers. Pay by card or bank transfer through Paystack.</p>
           <div class="billing-toggle" role="group" aria-label="Billing period">
             <button type="button" data-billing="month" aria-pressed="true">Monthly</button>
             <button type="button" data-billing="year" aria-pressed="false">Yearly <em>2 months free</em></button>
@@ -357,8 +417,8 @@
             <div class="price"><b>$0</b><span>forever</span></div>
             <div class="price-alt">&nbsp;</div>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>48 detectors, entropy scanner</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Streaming restore</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>All 48 checks, plus random-looking secret detection</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Real values put back in answers</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>One connected AI tool</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>30-day Pro trial, once per device</li>
             </ul>
@@ -373,22 +433,24 @@
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Everything in Community</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Unlimited AI tools and browser extension</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Custom dictionary for code names and clients</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>On-device similarity matching for confidential docs</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Audit export</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Your own word list for project and client names</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Spots text copied from documents you mark confidential</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Export your activity records</li>
             </ul>
             <a class="btn btn-primary" href="download.html">Start 30-day trial</a>
           </div>
           <div class="plan reveal reveal-d2">
             <h3>Enterprise</h3>
-            <p class="plan-desc">For teams that need central policy and evidence.</p>
+            <p class="plan-desc">For companies that manage many computers.</p>
             <div class="price"><b>$60</b><span>per seat, per month</span></div>
             <div class="price-alt">₦90,000 per seat, per month</div>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Everything in Pro</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Locked managed policy</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>SIEM export: Splunk, syslog, webhook</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>MSI fleet deployment</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Veil Console</b>, hosted on your own server</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Alerts and one-click audit evidence</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Rules your staff cannot switch off</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Send records to Splunk, syslog or a webhook</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Silent install with Intune or Group Policy</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
             </ul>
             <a class="btn btn-ghost" href="https://github.com/Frankemsinwa/veil-releases/issues/new?template=enterprise.yml">Talk to us</a>
@@ -398,20 +460,21 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" style="padding-top: 0">
+    <section class="section" id="faq" data-pt="0">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Questions</span>
           <h2 class="h-section">Before you install</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>Does Veil see or store my prompts?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Prompts are inspected inside the Veil process on your computer and are never sent to a Veil server. Placeholder mappings live in memory only and expire after 30 minutes. Audit receipts store counts, types and timings, never the text.</div></div></details>
+          <details><summary>Does Veil see or store what I type?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>No. Your messages are checked on your own computer and never sent to Veil. Hidden values are kept only in memory and wiped after 30 minutes. Activity records store counts and data types, never your words.</div></div></details>
           <details><summary>Will my AI tool still give useful answers?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Yes. The model sees consistent placeholders such as <code>[EMAIL_001]</code>, so it can still reason about them, and Veil puts the original values back in the reply before your tool shows it or writes it to a file.</div></div></details>
           <details><summary>How does the Codex integration work?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Click Connect next to OpenAI Codex, or run <code>veil connect codex</code>. Veil sets <code>openai_base_url</code> in <code>~/.codex/config.toml</code> and keeps a backup. It works with API-key and ChatGPT sign-in, for the Codex CLI, IDE extension and app. Restart Codex after connecting.</div></div></details>
-          <details><summary>What happens if Veil finds a live API key?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Under the Strict and Balanced policies the request is blocked before it leaves, and your tool shows a clear error naming the type of secret. Remove it or use an environment variable, then send again.</div></div></details>
-          <details><summary>Is Veil a compliance certification?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>No tool can certify you. Veil's policies, receipts and SIEM export give you evidence for controls in SOC 2, ISO 27001, GDPR and Nigeria's NDPA. Veil itself does not yet have a SOC 2 report.</div></div></details>
-          <details><summary>Why does Windows warn me when I run the installer?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Current builds are not yet Authenticode-signed, so SmartScreen may show a warning. Every release publishes SHA-256 checksums and a software bill of materials. The <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">verification guide</a> shows how to check your download.</div></div></details>
-          <details><summary>Is there a Mac or Linux version?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Windows 10 and 11 are supported today. The gateway itself is cross-platform Python and runs from source on macOS and Linux; packaged builds are on the roadmap.</div></div></details>
+          <details><summary>What happens if Veil finds a live API key?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>On the Strict and Balanced settings the message is stopped before it leaves. Your tool shows a clear note saying nothing was sent, which kind of key it was, and a link to the page where you can replace that key. Move the key into an environment variable and send again.</div></div></details>
+          <details><summary>Does Veil have a SOC 2 report?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Not yet, and we will not pretend otherwise. A SOC 2 report can only come from an independent audit firm, and that audit is on our roadmap. Because your text never reaches Veil and the console runs on your server, Veil adds very little to your own audit. Our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness map</a> shows which of your controls Veil helps prove.</div></div></details>
+          <details><summary>Where does the Veil Console run, and what can it see?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>On your own server or cloud account, using Docker. It never contacts Veil. Computers send it counts, data types, results and the computer name, never what people typed or the values Veil hid.</div></div></details>
+          <details><summary>Why does Windows warn me when I run the installer?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Our installers are not code-signed yet, so Windows SmartScreen may show a warning. Every release publishes SHA-256 checksums and a software bill of materials. The <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">verification guide</a> shows how to check your download.</div></div></details>
+          <details><summary>Is there a Mac or Linux version?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>The desktop app supports Windows 10 and 11 today. Mac and Linux apps are on the roadmap. The Veil Console already runs on any Linux server.</div></div></details>
         </div>
       </div>
     </section>
@@ -421,7 +484,7 @@
       <div class="closing reveal">
         <img class="mark" src="assets/veil-mark.png" alt="" width="84" height="84" />
         <h2><span class="grad">Ship with AI.</span> <span class="accent">Keep the secrets.</span></h2>
-        <p class="lede">Install in under a minute. Connect Codex, Cursor or Claude Code with one click.</p>
+        <p class="lede">Install in under a minute. Connect Codex, Cursor or Claude Code with one click. Bring your whole company with the Veil Console.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe">Download VeilSetup.exe</a>
           <a class="btn btn-ghost btn-lg" href="download.html">All downloads</a>
@@ -435,14 +498,14 @@
       <div class="footer-grid">
         <div class="footer-about">
           <a href="index.html" class="brand"><img src="assets/veil-mark.png" alt="" width="34" height="34" />Veil</a>
-          <p>A local privacy gateway for AI coding tools and chat apps.</p>
+          <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
         </div>
-        <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#developers">Developers</a></li><li><a href="#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
-        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li></ul></div>
-        <div><h4>Trust</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
+        <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#developers">Developers</a></li><li><a href="#console">Veil Console</a></li><li><a href="#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
+        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Inspection runs on 127.0.0.1</span></div>
+      <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Checked on your computer, not in our cloud</span></div>
     </div>
   </footer>
 

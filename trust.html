@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trust center | Veil</title>
+  <meta name="description" content="What Veil sees, where your data goes, how Veil is built and our honest SOC 2 status." />
+  <meta name="theme-color" content="#060708" />
+  <link rel="canonical" href="https://frankemsinwa.github.io/veil-releases/trust.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Trust center | Veil" />
+  <meta property="og:description" content="What Veil sees, where your data goes, how Veil is built and our honest SOC 2 status." />
+  <meta property="og:url" content="https://frankemsinwa.github.io/veil-releases/trust.html" />
+  <meta property="og:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/veil-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Veil home">
+        <img src="assets/veil-mark.png" alt="" width="34" height="34" />
+        Veil <small>v0.3</small>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#developers">Developers</a>
+        <a href="index.html#console">Console</a>
+        <a href="index.html#compare">Compare</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="trust.html">Trust</a>
+        <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Frankemsinwa/veil-releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.3-1.69-1.3-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" id="navToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section dl-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Trust center</span>
+          <h1 class="h-section h-dl">Security you can check for yourself</h1>
+          <p class="lede">This page explains, in plain words, what Veil sees, where your data goes, how we build Veil and what we have not done yet. If anything here is unclear, <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md">contact us</a>.</p>
+        </div>
+
+        <div class="trust-summary reveal">
+          <div><b>0 bytes</b><span>of your text sent to Veil</span></div>
+          <div><b>On device</b><span>where every check happens</span></div>
+          <div><b>Self-hosted</b><span>Veil Console, on your server</span></div>
+          <div><b>Not yet</b><span>SOC 2 report (planned)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-pt="0" id="data">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Your data</span>
+          <h2 class="h-section">What goes where</h2>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead><tr><th scope="col">Information</th><th scope="col" class="veil">Stays on your computer</th><th scope="col">Your Veil Console</th><th scope="col">Veil (us)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What you type and AI answers</th><td class="veil" data-label="Stays on your computer"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Checked here only</td><td data-label="Your Veil Console">Never sent</td><td data-label="Veil (us)">Never sent</td></tr>
+              <tr><th scope="row">Real values Veil hid</th><td class="veil" data-label="Stays on your computer"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Kept in memory, wiped after 30 minutes</td><td data-label="Your Veil Console">Never sent</td><td data-label="Veil (us)">Never sent</td></tr>
+              <tr><th scope="row">Activity records (time, AI service, result, data types)</th><td class="veil" data-label="Stays on your computer"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Saved with tamper protection</td><td data-label="Your Veil Console">Copied there, if you enroll</td><td data-label="Veil (us)">Never sent</td></tr>
+              <tr><th scope="row">Computer name, user name, Veil version</th><td class="veil" data-label="Stays on your computer"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Yes</td><td data-label="Your Veil Console">Sent, if you enroll</td><td data-label="Veil (us)">Never sent</td></tr>
+              <tr><th scope="row">License key</th><td class="veil" data-label="Stays on your computer"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Checked offline</td><td data-label="Your Veil Console">Not needed</td><td data-label="Veil (us)">Only when you buy, through Paystack</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="console-note reveal">Veil has no usage tracking and no analytics, and it does not phone home. Full details are in our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md">privacy notice</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" data-pt="0" id="soc2">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Compliance</span>
+          <h2 class="h-section">SOC 2 and audits, honestly</h2>
+          <p class="lede">A SOC 2 report can only be issued by an independent audit firm. Veil does not have one yet, and we will never claim one we do not have. Here is where we are.</p>
+        </div>
+        <div class="roadmap reveal">
+          <div class="rm done"><span>Done</span><h3>Controls built into the product</h3><p>Rules staff cannot switch off, tamper-proof records, role-based console access, admin change log and one-click evidence export.</p></div>
+          <div class="rm done"><span>Done</span><h3>SOC 2 readiness map</h3><p>Shows which Trust Services Criteria Veil helps you prove in your own audit.</p></div>
+          <div class="rm now"><span>In progress</span><h3>Written security policies</h3><p>Access control, change management, incident response and vendor management.</p></div>
+          <div class="rm"><span>Planned</span><h3>Code signing and penetration test</h3><p>Signed installers and an independent security test with a public summary.</p></div>
+          <div class="rm"><span>Planned</span><h3>SOC 2 Type I, then Type II</h3><p>Audit by a licensed CPA firm. Type I checks the design, Type II checks it works over months.</p></div>
+        </div>
+        <p class="console-note reveal">Good news for your auditors: because your text never reaches Veil and the console runs on your own server, Veil is a low-risk vendor. <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md">Read the SOC 2 readiness map</a></p>
+      </div>
+    </section>
+
+    <section class="section" data-pt="0" id="build">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How we build Veil</span>
+          <h2 class="h-section">Protections and their limits</h2>
+        </div>
+        <div class="sec-grid">
+          <article class="card reveal"><h3>Built in public by GitHub</h3><p>Every release is built automatically from tagged code and must pass more than 240 tests and a detection benchmark first.</p></article>
+          <article class="card reveal reveal-d1"><h3>Checksums and parts list</h3><p>Each release has SHA-256 checksums and a full component list (CycloneDX SBOM). <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md">How to verify</a>.</p></article>
+          <article class="card reveal reveal-d2"><h3>Safe when something breaks</h3><p>If any check fails, the message is held back. Nothing is sent by accident.</p></article>
+          <article class="card reveal"><h3>Encrypted on your computer</h3><p>Settings and keys are protected by Windows (DPAPI). Hidden values are encrypted in memory with AES-256.</p></article>
+          <article class="card reveal reveal-d1"><h3>Locked-down console</h3><p>Passwords are hashed with scrypt, logins are rate limited, sessions expire, and computer keys can be revoked instantly.</p></article>
+          <article class="card reveal reveal-d2"><h3>What is not done yet</h3><p>Installers are not code-signed, and there is no Mac or Linux app yet. Read the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md">threat model</a> for every known limit.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-pt="0" id="vendors">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Other companies we use</span>
+          <h2 class="h-section">Subprocessors</h2>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead><tr><th scope="col">Company</th><th scope="col">What for</th><th scope="col">Sees your AI text?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GitHub</th><td data-label="What for">Hosting downloads, code and issue reports</td><td data-label="Sees your AI text?"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>No</td></tr>
+              <tr><th scope="row">Paystack</th><td data-label="What for">Card and bank payments for Pro and Enterprise</td><td data-label="Sees your AI text?"><span class="part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 12h12"/></svg></span>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-pt="0" id="report">
+      <div class="container">
+        <div class="closing reveal">
+          <h2 class="h-section">Found a security problem?</h2>
+          <p class="lede">Please tell us privately first. We reply within 3 working days and credit researchers who want it.</p>
+          <div class="hero-actions"><a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md">Report a vulnerability</a><a class="btn btn-ghost btn-lg" href="download.html">Download Veil</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand"><img src="assets/veil-mark.png" alt="" width="34" height="34" />Veil</a>
+          <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#developers">Developers</a></li><li><a href="index.html#console">Veil Console</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
+        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
+        <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Checked on your computer, not in our cloud</span></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

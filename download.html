@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download Veil for Windows</title>
-  <meta name="description" content="Veil runs on your computer and removes API keys, credentials and personal data from prompts before they reach OpenAI, Anthropic or Google, then puts the real values back in the reply. Works with Codex, Cursor, Claude Code and ChatGPT." />
+  <meta name="description" content="Download Veil free for Windows 10 and 11. Stops passwords, API keys and personal data from reaching AI tools, right on your computer." />
   <meta name="theme-color" content="#060708" />
-  <meta property="og:title" content="Veil | Use any AI. Keep every secret on your machine." />
-  <meta property="og:description" content="A local privacy gateway for Codex, Cursor, Claude Code, ChatGPT and more. Secrets are blocked, personal data is swapped for placeholders, and the real values return in the reply." />
-  <meta property="og:image" content="assets/app-overview.webp" />
+  <link rel="canonical" href="https://frankemsinwa.github.io/veil-releases/download.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Download Veil for Windows" />
+  <meta property="og:description" content="Download Veil free for Windows 10 and 11. Stops passwords, API keys and personal data from reaching AI tools, right on your computer." />
+  <meta property="og:url" content="https://frankemsinwa.github.io/veil-releases/download.html" />
+  <meta property="og:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,20 +20,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="Veil home">
         <img src="assets/veil-mark.png" alt="" width="34" height="34" />
-        Veil <small>v0.2</small>
+        Veil <small>v0.3</small>
       </a>
-      <nav class="nav-links" aria-label="Main">
+      <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="index.html#how">How it works</a>
         <a href="index.html#developers">Developers</a>
-        <a href="index.html#security">Security</a>
+        <a href="index.html#console">Console</a>
         <a href="index.html#compare">Compare</a>
         <a href="index.html#pricing">Pricing</a>
+        <a href="trust.html">Trust</a>
         <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
       </nav>
       <div class="nav-cta">
@@ -38,20 +44,20 @@
           GitHub
         </a>
         <a class="btn btn-primary btn-sm" href="download.html">Download</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" id="navToggle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="section dl-hero">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Download · v0.2.1 · Windows</span>
-          <h1 class="h-section" style="font-size:clamp(2.4rem,1.6rem + 3vw,4.2rem)">Install Veil in under a minute</h1>
-          <p class="lede">Free for personal use. Every build comes from a public GitHub release with SHA-256 checksums and a software bill of materials. Nothing you type is uploaded to us.</p>
+          <span class="eyebrow">Download &middot; v0.3.0 &middot; Windows</span>
+          <h1 class="h-section h-dl">Install Veil in under a minute</h1>
+          <p class="lede">Free for personal use. Every file comes straight from our public GitHub release, with checksums so you can confirm it was not changed. Nothing you type is ever uploaded to us.</p>
         </div>
         <div class="dl-grid">
           <article class="dl primary reveal">
@@ -78,9 +84,9 @@
         </div>
 
         <ol class="steps-list reveal">
-          <li><b>Run the installer</b><span>Builds are not code-signed yet, so Windows SmartScreen may warn you. Choose More info, then Run anyway, after checking the checksum below.</span></li>
+          <li><b>Run the installer</b><span>Our installers are not code-signed yet, so Windows may show a blue warning. Check the file using the steps below, then choose More info and Run anyway.</span></li>
           <li><b>Connect your tools</b><span>Open Veil, go to Connections and click Connect next to Codex, Cursor, Claude Code or any tool it finds. Restart that tool once.</span></li>
-          <li><b>Work as usual</b><span>Prompts pass through 127.0.0.1. Secrets are blocked, personal data becomes placeholders, and real values come back in the reply.</span></li>
+          <li><b>Work as usual</b><span>Everything is checked on your computer. Keys and passwords are stopped, personal details are hidden, and the real values come back in the answer.</span></li>
         </ol>
 
         <div class="reqs reveal">
@@ -92,7 +98,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="section" data-pt="0">
       <div class="container">
         <div class="bento">
           <article class="card span-3 reveal">
@@ -116,7 +122,7 @@
             </div>
           </article>
         </div>
-        <p class="lede reveal" style="margin-top:32px">Need macOS or Linux? They are on the roadmap. <a href="https://github.com/Frankemsinwa/veil-releases/releases">See all releases</a> or read the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md">getting started guide</a>.</p>
+        <p class="lede reveal dl-more">Rolling Veil out to a company? Use the MSI with Intune or Group Policy and manage every computer from the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md">Veil Console</a>. Need macOS or Linux? They are on the roadmap. <a href="https://github.com/Frankemsinwa/veil-releases/releases">See all releases</a> or read the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md">getting started guide</a>.</p>
       </div>
     </section>
   </main>
@@ -126,14 +132,14 @@
       <div class="footer-grid">
         <div class="footer-about">
           <a href="index.html" class="brand"><img src="assets/veil-mark.png" alt="" width="34" height="34" />Veil</a>
-          <p>A local privacy gateway for AI coding tools and chat apps.</p>
+          <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
         </div>
-        <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#developers">Developers</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
-        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li></ul></div>
-        <div><h4>Trust</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
+        <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#developers">Developers</a></li><li><a href="index.html#console">Veil Console</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
+        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Inspection runs on 127.0.0.1</span></div>
+      <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Checked on your computer, not in our cloud</span></div>
     </div>
   </footer>
 
