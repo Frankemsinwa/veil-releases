@@ -500,3 +500,9 @@ img { max-width: 100%; height: auto; }
   .nav.open .nav-links { background: #060708; min-height: calc(100vh - 68px); padding-top: var(--s-6); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
   .nav.open .nav-links a { font-size: 1.125rem; color: var(--ink); padding: 6px 0; border-bottom: 1px solid var(--line); }
 }
+.price-notes { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.price-notes div { padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--bg-2); display: grid; gap: 6px; align-content: start; }
+.price-notes b { font-weight: 500; color: var(--ink); font-size: var(--text-sm); }
+.price-notes span { color: var(--ink-2); font-size: var(--text-sm); line-height: 1.55; }
+@media (max-width: 1080px) { .price-notes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .price-notes { grid-template-columns: 1fr; } }
