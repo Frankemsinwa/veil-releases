@@ -1,0 +1,19 @@
+name: Enterprise request
+description: Pilot, volume pricing, deployment help or a security questionnaire.
+labels: [enterprise]
+body:
+  - type: markdown
+    attributes: { value: "This issue is public. Share only what you are comfortable publishing, and leave a way to reach you if you want a private follow-up." }
+  - type: input
+    id: org
+    attributes: { label: Organisation }
+  - type: input
+    id: seats
+    attributes: { label: Approximate number of seats }
+  - type: textarea
+    id: needs
+    attributes: { label: What do you need, description: "For example: Intune rollout, SIEM integration, procurement documents, pilot." }
+    validations: { required: true }
+  - type: input
+    id: contact
+    attributes: { label: How should we reach you (optional) }

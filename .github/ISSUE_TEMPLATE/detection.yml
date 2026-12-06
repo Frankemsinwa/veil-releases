@@ -1,0 +1,16 @@
+name: Detection issue
+description: Veil missed a secret, or flagged something harmless.
+labels: [detection]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: Type, options: [Missed a secret or personal data, Flagged something harmless, Request a new detector] }
+    validations: { required: true }
+  - type: input
+    id: format
+    attributes: { label: Format or service, placeholder: "e.g. Mailchimp API key, Kenyan national ID" }
+    validations: { required: true }
+  - type: textarea
+    id: sample
+    attributes: { label: Anonymised sample, description: "Replace real characters but keep the shape (length, prefix, separators). Never paste a live key." }
+    validations: { required: true }
