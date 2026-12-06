@@ -2,6 +2,11 @@
 
 All notable changes to Veil. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.1 - 2026-12-06
+
+### Changed
+- New pricing: Pro $12 a month or $120 a year (₦18,000 / ₦180,000). Enterprise $18 per seat a month or $180 per seat a year (₦27,000 / ₦270,000), with no minimum seats.
+
 ## 0.3.0 (December 2026)
 
 ### Added

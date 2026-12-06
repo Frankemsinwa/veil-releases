@@ -233,7 +233,7 @@ Guide: [Enterprise deployment](docs/ENTERPRISE_DEPLOYMENT.md).
 
 | | Community | Pro | Enterprise |
 | :--- | :--- | :--- | :--- |
-| Price | **Free** | **$20 / month** or $200 / year<br/><sub>₦30,000 / month or ₦300,000 / year</sub> | **$60 / seat / month**<br/><sub>₦90,000 / seat / month</sub> |
+| Price | **Free** | **$12 / month** or $120 / year<br/><sub>₦18,000 / month or ₦180,000 / year</sub> | **$18 / seat / month** or $180 / seat / year<br/><sub>₦27,000 / seat / month or ₦270,000 / seat / year</sub> |
 | Local inspection, all 48 detectors, entropy scanner | ✓ | ✓ | ✓ |
 | Streaming restore | ✓ | ✓ | ✓ |
 | Connected AI tools | 1 | Unlimited | Unlimited |
@@ -242,6 +242,8 @@ Guide: [Enterprise deployment](docs/ENTERPRISE_DEPLOYMENT.md).
 | Veil Console (self-hosted), alerts and evidence pack | | | ✓ |
 | Locked managed policy, SIEM export, MSI fleet rollout | | | ✓ |
 | Priority support | | | ✓ |
+
+No minimum seats and no sales call. Teams over 100 seats can ask for 25% off; schools, nonprofits and open-source maintainers can ask for 50% off. Each payment covers one month or one year and nothing renews by surprise.
 
 Every install starts with a 30-day Pro trial, once per device. Pay by card or bank transfer through Paystack from inside the app. For Enterprise, [open an enterprise request](https://github.com/Frankemsinwa/veil-releases/issues/new?template=enterprise.yml).
 
