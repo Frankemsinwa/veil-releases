@@ -2,6 +2,21 @@
 
 All notable changes to Veil. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0 (December 2026)
+
+### Added
+- **Veil Console**, a self-hosted dashboard for every computer running Veil. See which computers are protected, push one locked policy to everyone or per group, get alerts, review activity across the company and export evidence for auditors. Runs on your own server with Docker (`ghcr.io/frankemsinwa/veil-console`) and never contacts Veil. See [Veil Console](docs/CONSOLE.md).
+- **Fleet-wide tamper evidence.** The console checks that every audit record links to the one before it. Deleted or edited records on any computer raise a high-priority alert.
+- **Offline-safe check-ins.** Computers read records from their local audit ledger, so nothing is lost while the console is unreachable. The last policy keeps applying offline.
+- **Alerts** for computers that stop checking in, paused protection, policies that did not apply and failed integrity checks.
+- **Evidence pack**: one JSON download with computers, policies, alerts, access and every admin change, mapped in [SOC 2 readiness](docs/SOC2_READINESS.md).
+- Admin and viewer roles, a full admin log and configurable retention.
+- **Clear next steps when a key is blocked.** The error now says nothing was sent and links to the page where that service's keys are rotated (OpenAI, Anthropic, AWS, GitHub, Stripe, Paystack and 25 more).
+- `console` block in the managed policy (`url`, `enrollment_token`) and `POST /api/fleet/sync` for an immediate check-in.
+
+### Fixed
+- The managed policy from the registry or `policy.json` was not applied when Veil started. It now applies before any request is handled.
+
 ## 0.2.1 (December 2026)
 
 ### Added

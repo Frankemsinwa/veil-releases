@@ -1,6 +1,8 @@
 # Enterprise deployment
 
-This guide covers rolling Veil out to a fleet, locking its policy and sending decisions to your SIEM. Managed policy, SIEM export and MSI fleet deployment are part of the Enterprise plan.
+This guide covers rolling Veil out to a fleet, locking its policy, managing it from the Veil Console and sending decisions to your SIEM. Managed policy, the Veil Console, SIEM export and MSI fleet deployment are part of the Enterprise plan.
+
+For a single dashboard across all computers, set up the self-hosted [Veil Console](CONSOLE.md) and add its `console` block to the policy below.
 
 ## 1. Install silently
 
@@ -54,6 +56,7 @@ Standard users cannot write to either location. When a managed policy is present
 | `disable_pause` | bool | Users cannot pause protection |
 | `lock_proxy` | bool | Users cannot turn off the system proxy or remove the certificate |
 | `siem` | object | Any combination of the destinations below |
+| `console` | object | `url` and `enrollment_token` of your [Veil Console](CONSOLE.md). Policies set in the console then take priority over `policy`, `lock_policy`, `disable_pause` and `lock_proxy` |
 
 Deploy it with Intune (a PowerShell script or a custom OMA-URI registry setting), Group Policy Preferences (Registry item) or by copying `policy.json`.
 

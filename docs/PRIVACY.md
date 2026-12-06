@@ -30,6 +30,7 @@ All under `%USERPROFILE%\.veil` unless noted.
 | You use a connected tool | The AI provider the tool was already using | The sanitised request |
 | You buy or activate a plan | The Veil license server and Paystack | Your email and payment reference. Card details go only to Paystack |
 | Your admin configured a SIEM | Your organisation's SIEM | Receipt metadata as described in [Enterprise deployment](ENTERPRISE_DEPLOYMENT.md#event-format-veilauditv1) |
+| Your admin connected a Veil Console | Your organisation's own console server, every 60 seconds | Computer name, signed-in username, Windows and Veil version, policy, whether protection is on, connected tool names and receipt metadata. Never prompt text or detected values. See [Veil Console](CONSOLE.md#what-the-console-receives) |
 
 Nothing else. There is no background update check in the current release. New versions are published in this repository.
 

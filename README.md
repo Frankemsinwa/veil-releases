@@ -6,18 +6,21 @@
 
 ### Use any AI. Keep every secret on your machine.
 
-A local privacy gateway for AI coding agents and chat apps. Veil blocks credentials, swaps personal data for placeholders, and puts the real values back in the reply, all on `127.0.0.1`.
+A local privacy gateway for AI coding agents and chat apps. Veil blocks passwords and API keys, swaps personal data for placeholders, and puts the real values back in the reply, all on your own computer. For companies, the self-hosted Veil Console manages every computer from one dashboard.
 
 [![Latest release](https://img.shields.io/github/v/release/Frankemsinwa/veil-releases?style=flat-square&color=2fd384&label=release)](https://github.com/Frankemsinwa/veil-releases/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Frankemsinwa/veil-releases/total?style=flat-square&color=2fd384)](https://github.com/Frankemsinwa/veil-releases/releases)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0b0d10?style=flat-square&logo=windows)
 ![Inspection](https://img.shields.io/badge/inspection-100%25%20local-0b0d10?style=flat-square)
+![Self-hosted console](https://img.shields.io/badge/console-self--hosted-0b0d10?style=flat-square)
 ![Community plan](https://img.shields.io/badge/Community-free-0b0d10?style=flat-square)
 
 **[Download for Windows](https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe)** &nbsp;·&nbsp;
 [Website](https://frankemsinwa.github.io/veil-releases/) &nbsp;·&nbsp;
 [All downloads](#download) &nbsp;·&nbsp;
+[Veil Console](#new-in-030-veil-console) &nbsp;·&nbsp;
 [Documentation](#documentation) &nbsp;·&nbsp;
+[Trust](https://frankemsinwa.github.io/veil-releases/trust.html) &nbsp;·&nbsp;
 [Security](SECURITY.md) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
@@ -101,7 +104,30 @@ Full walkthrough: [Getting started](docs/GETTING_STARTED.md).
 
 ---
 
-## New in 0.2.1: OpenAI Codex
+## New in 0.3.0: Veil Console
+
+<img src="assets/console-overview.webp" alt="Veil Console overview with protected computers, blocked secrets and alerts" width="100%" />
+
+One dashboard for every computer running Veil. You host it, so nothing goes to us.
+
+- **See everything at a glance.** Which computers are protected, paused or offline, what was blocked, and which AI services your company uses.
+- **One policy for everyone.** Set it once, or per group like engineering or finance. It reaches every computer within a minute and staff cannot weaken it.
+- **Catch tampering.** Every audit record is linked to the one before it. If records are deleted or edited on any computer, you get an alert.
+- **Nothing lost offline.** Computers keep protecting with the last policy and catch up when they reconnect.
+- **Ready for auditors.** Download one evidence file with computers, policies, alerts, access and every admin change.
+- **Metadata only.** The console sees counts, data types and results. Prompt text and detected values never leave the computer.
+
+```bash
+docker run -d -p 127.0.0.1:8443:8443 -v veil-console:/data ghcr.io/frankemsinwa/veil-console:latest
+```
+
+Then add a `console` block to the Veil policy file on each computer. Full guide: [Veil Console](docs/CONSOLE.md).
+
+Also new: when Veil blocks a key, the message now says nothing was sent and links straight to the page where you rotate that key (OpenAI, AWS, GitHub, Stripe, Paystack and 25 more).
+
+---
+
+## OpenAI Codex support
 
 <img src="assets/app-connections.webp" alt="Veil Connections screen with OpenAI Codex" width="100%" />
 
@@ -180,7 +206,10 @@ Read the full [threat model](docs/THREAT_MODEL.md). Found a problem? [Report it 
 | Real values in the AI reply | Restored, including streams | Usually redacted or blocked only |
 | Coding agents | Codex, Cursor, Claude Code, Continue, Aider, OpenCode, Antigravity | Often browser first, with some IDE hooks |
 | Getting started | Download and run, free plan | Sales call, proof of value |
-| Fleet console and SOC 2 report | Managed policy, MSI and SIEM export today. Hosted console and SOC 2 not yet | Usually yes |
+| Central console for many computers | Yes, self-hosted on your own server. Metadata only | Yes, usually in the vendor cloud |
+| Detects deleted or edited audit records across the fleet | Yes, every record is linked and checked | Rarely |
+| Clear fix when a key is blocked | Yes, links to rotate that exact key | Usually a generic block message |
+| SOC 2 report | Not yet. See our [readiness mapping](docs/SOC2_READINESS.md) | Usually yes |
 
 A sourced, vendor-by-vendor comparison is on the [Veil website](https://frankemsinwa.github.io/veil-releases/#compare).
 
@@ -193,7 +222,8 @@ A sourced, vendor-by-vendor comparison is on the [Veil website](https://frankems
 - **Silent install.** `msiexec /i Veil.msi /qn /norestart` through Intune, SCCM or Group Policy.
 - **Locked policy.** Set `PolicyJson` under `HKLM\Software\Policies\Veil` or ship `%ProgramData%\Veil\policy.json`. Users cannot pause protection or weaken the policy.
 - **SIEM export.** Splunk HEC, syslog, webhook or JSONL through a bounded queue that never slows requests. Events carry metadata only, never prompt text.
-- **Evidence.** Receipts support SOC 2, ISO 27001, GDPR and NDPA controls. Certification stays with your organisation.
+- **Veil Console.** Self-hosted dashboard for every computer: status, policies per group, alerts, activity and an evidence pack. See [Veil Console](docs/CONSOLE.md).
+- **Evidence.** Records support SOC 2, ISO 27001, GDPR and NDPA controls. See how in [SOC 2 readiness](docs/SOC2_READINESS.md). Veil itself does not have a SOC 2 report yet.
 
 Guide: [Enterprise deployment](docs/ENTERPRISE_DEPLOYMENT.md).
 
@@ -209,6 +239,7 @@ Guide: [Enterprise deployment](docs/ENTERPRISE_DEPLOYMENT.md).
 | Connected AI tools | 1 | Unlimited | Unlimited |
 | Custom dictionary and confidential-document matching | | ✓ | ✓ |
 | Audit export | | ✓ | ✓ |
+| Veil Console (self-hosted), alerts and evidence pack | | | ✓ |
 | Locked managed policy, SIEM export, MSI fleet rollout | | | ✓ |
 | Priority support | | | ✓ |
 
@@ -224,6 +255,8 @@ Every install starts with a 30-day Pro trial, once per device. Pay by card or ba
 | [Connecting your tools](docs/CLIENTS.md) | Codex, Cursor, Claude Code, Continue, Aider, OpenCode, Antigravity, environment variables, browser |
 | [Detection coverage](docs/DETECTION_COVERAGE.md) | Every detector, its validator and how false positives are handled |
 | [Enterprise deployment](docs/ENTERPRISE_DEPLOYMENT.md) | MSI, managed policy reference, SIEM event format |
+| [Veil Console](docs/CONSOLE.md) | Host the console, add computers, alerts, roles, evidence, backup |
+| [SOC 2 readiness](docs/SOC2_READINESS.md) | How Veil maps to SOC 2 controls, and our honest status |
 | [Threat model](docs/THREAT_MODEL.md) | What Veil defends against and where protection ends |
 | [Verify a download](docs/VERIFY_DOWNLOAD.md) | Checksums, signatures and the interception certificate |
 | [Privacy](docs/PRIVACY.md) | Exactly what Veil stores and what it never sends |
@@ -257,6 +290,18 @@ Under the Strict and Balanced policies the request is blocked and your tool rece
 <summary><b>Why does Windows warn me when I run the installer?</b></summary>
 <br/>
 Releases are not code-signed yet. Verify the SHA-256 against <code>SHA256SUMS.txt</code> from the same release before running it. See <a href="docs/VERIFY_DOWNLOAD.md">Verify a download</a>.
+</details>
+
+<details>
+<summary><b>Does Veil have a SOC 2 report?</b></summary>
+<br/>
+Not yet. A SOC 2 report can only come from an independent audit firm, and we will not claim one before we have it. Because prompts never reach Veil's servers and the console runs on yours, Veil adds very little to your own audit scope. See <a href="docs/SOC2_READINESS.md">SOC 2 readiness</a>.
+</details>
+
+<details>
+<summary><b>Where does the Veil Console run?</b></summary>
+<br/>
+On your own server or cloud account, using Docker. It never contacts Veil. Computers send it only metadata, never prompt text. See <a href="docs/CONSOLE.md">Veil Console</a>.
 </details>
 
 <details>
