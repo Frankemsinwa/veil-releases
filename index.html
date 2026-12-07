@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="theme.css" />
 </head>
@@ -58,11 +58,11 @@
   <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-top">
+      <div class="hero-scene" aria-hidden="true"><img src="assets/hero-scene.webp" alt="" width="2400" height="1351" fetchpriority="high" /></div>
+      <div class="container">
         <div class="hero-copy">
-          <a class="pill reveal" href="#console"><span class="dot"></span><b>New</b> Veil Console: manage every computer from one dashboard</a>
-          <h1 class="reveal reveal-d1">Use any AI.<br />Keep every secret on your <span class="nowrap">machine.<span class="caret" aria-hidden="true"></span></span></h1>
+          <a class="pill reveal" href="#console"><span class="pill-tag">New</span>Veil Console<span class="pill-long">: manage every computer from one dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <h1 class="reveal reveal-d1">Use any AI.<br />Keep every secret on your machine.</h1>
           <p class="lede reveal reveal-d2">Veil runs on your computer and checks everything your AI tools send. Passwords and API keys are stopped. Names, emails and card numbers are swapped for safe stand-ins, and the real values are put back in the answer, so your tools keep working.</p>
           <div class="hero-actions reveal reveal-d3">
             <a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe">
@@ -72,26 +72,37 @@
             <a class="btn btn-ghost btn-lg" href="#demo">See it catch a secret</a>
           </div>
           <div class="hero-meta reveal reveal-d3">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checked on your computer, never in our cloud</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>If anything goes wrong, nothing is sent</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checked on your computer, never in our cloud</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>If anything goes wrong, nothing is sent</span>
           </div>
-        </div>
-        <figure class="hero-art reveal reveal-d2" id="heroArt" aria-hidden="true">
-          <canvas></canvas>
-          <figcaption>Move to tilt &middot; <b>tap to veil the data</b></figcaption>
-        </figure>
         </div>
 
-        <div class="stage reveal">
-          <div class="window">
-            <div class="window-bar"><i></i><i></i><i></i><span>Veil, Overview</span></div>
-            <div class="window-shot dark"><img src="assets/app-overview.webp" alt="The Veil desktop app showing protection status, prompts inspected, items protected and recent activity" width="1440" height="900" fetchpriority="high" /></div>
+        <div class="product reveal" id="product" aria-label="Example: Veil protecting a coding agent request">
+          <div class="pw-bar">
+            <span class="pw-dots"><i></i><i></i><i></i></span>
+            <div class="pw-tabs" role="tablist" aria-label="Example tools">
+              <button type="button" class="on" data-scene="0">Codex</button>
+              <button type="button" data-scene="1">Cursor</button>
+              <button type="button" data-scene="2">ChatGPT</button>
+            </div>
+            <span class="pw-state"><span class="live"></span>Veil is protecting this computer</span>
           </div>
-          <div class="intercept" aria-live="polite" id="intercept">
-            <div class="intercept-head"><b>codex → api.openai.com</b><span class="status scan" id="interceptStatus">Inspecting</span></div>
-            <div class="intercept-body" id="interceptBody">Fix the webhook for <span class="tok raw">ada@northwind.io</span>. Use <span class="tok raw">sk_live_51Hx…9Qz</span> and ping <span class="tok raw">10.4.18.22</span></div>
-            <div class="intercept-foot"><span>latency <b id="interceptLat">0.4 ms</b></span><span>policy <b>Strict</b></span><span>receipt <b>#a91f…</b></span></div>
+          <div class="pw-body">
+            <div class="pw-chat">
+              <div class="pw-head"><span id="pwProject">northwind-api</span><span class="muted" id="pwModel">gpt-5-codex</span></div>
+              <div class="msg you"><span class="who">You</span><p id="pwPrompt"></p></div>
+              <div class="msg ai" id="pwReplyWrap"><span class="who" id="pwAgent">Codex</span><p id="pwReply"></p></div>
+              <div class="pw-composer"><span>Ask anything</span><kbd>Enter</kbd></div>
+            </div>
+            <aside class="pw-veil">
+              <div class="pw-head"><span><img src="assets/veil-mark.png" alt="" width="16" height="16" />Veil inspector</span><span class="muted" id="pwRoute">api.openai.com</span></div>
+              <div class="pw-label">Found in this request</div>
+              <ul class="pw-finds" id="pwFinds"></ul>
+              <div class="pw-label">What the AI company receives</div>
+              <pre class="pw-wire" id="pwWire"></pre>
+              <div class="pw-foot"><span>check <b id="pwLat">0.3 ms</b></span><span>policy <b>Strict</b></span><span>receipt <b id="pwRcpt">#a91f</b></span></div>
+            </aside>
           </div>
         </div>
       </div>
@@ -282,11 +293,6 @@
           <h2 class="h-section">Five things you only get together with Veil</h2>
           <p class="lede">Each one exists somewhere else. As far as we can find, no other product offers all five in one install.</p>
         </div>
-        <div class="edge-layout">
-        <figure class="pixel-mark reveal" id="pixelMark" data-src="assets/veil-mark.png" aria-hidden="true">
-          <canvas></canvas>
-          <figcaption>The Veil mark, rebuilt in pixels &middot; hover to scatter</figcaption>
-        </figure>
         <div class="edge-grid">
           <div class="edge reveal"><span class="edge-n">01</span><h3>Your text never leaves your computer</h3><p>Checks happen on the computer itself. There is no Veil cloud to trust, breach or subpoena.</p></div>
           <div class="edge reveal reveal-d1"><span class="edge-n">02</span><h3>Answers still make sense</h3><p>Other tools cut data out and leave the AI confused. Veil puts the real values back, so code and emails come out ready to use.</p></div>
@@ -294,7 +300,6 @@
           <div class="edge reveal"><span class="edge-n">04</span><h3>A console you own</h3><p>Manage every computer from a dashboard on your own server. It only ever sees counts and data types, never what people typed.</p></div>
           <div class="edge reveal reveal-d1"><span class="edge-n">05</span><h3>Proof nobody can quietly edit</h3><p>Every record is linked to the last. If records are deleted on any computer, the console raises an alert, which gives auditors evidence they can trust.</p></div>
           <div class="edge edge-cta reveal reveal-d2"><h3>Free to start, fair to scale</h3><p>Download it today without talking to sales. Plans are listed on this page.</p><a class="btn btn-primary" href="download.html">Download free</a></div>
-        </div>
         </div>
       </div>
     </section>
@@ -524,12 +529,11 @@
         <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>
-      <div class="footer-mark" aria-hidden="true">Veil</div>
       <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Checked on your computer, not in our cloud</span></div>
     </div>
   </footer>
 
   <script src="app.js"></script>
-  <script src="gfx.js" defer></script>
+  <script src="hero.js" defer></script>
 </body>
 </html>
