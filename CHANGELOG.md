@@ -2,6 +2,29 @@
 
 All notable changes to Veil. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.4 - 2026-12-13
+
+### Added
+- **Windows v0.3.4 release** (`VeilSetup.exe`, `Veil.msi`, `Veil.exe`) with the `veil-prod-2026-12-live` license verification key, security hardening, and cross-platform interception support.
+- macOS and Linux desktop builds are scheduled to go live on January 1st.
+
+## 0.3.3 - 2026-12-08
+
+### Added
+- **Cross-platform system proxy & Root CA trust** for macOS (`networksetup`, Login Keychain) and Linux (GNOME `gsettings`, KDE Plasma, `environment.d`/shell profiles, user NSSDB, and distro trust stores for Debian/Ubuntu, Fedora/RHEL, Arch, and openSUSE).
+- **Cross-platform environment & browser detection**: persistent `OPENAI_BASE_URL` / `OPENAI_API_BASE` on macOS (`launchctl` + shell profiles) and Linux (`environment.d` + shell profiles), plus Chrome, Edge, and Brave detection for Veil Shield.
+
+### Security
+- Removed secret value slices from proxy block logs; added `CONNECT` destination & DNS-rebinding validation, bounded proxy body/decompression/concurrency limits, optional `VEIL_API_TOKEN` control-plane auth, `127.0.0.1`-bound Docker defaults, macOS Keychain / Linux `libsecret` key wrapping, and legacy audit provenance reporting.
+- Removed hardcoded Paystack test defaults from config and restricted Fleet Console `FORWARDED_ALLOW_IPS` to `127.0.0.1` by default.
+
+## 0.3.2 - 2026-12-07
+
+### Added
+- **macOS installers** for Apple Silicon (`Veil-macos-arm64.dmg`, `.pkg`, `.zip`) and Intel (`Veil-macos-x86_64.dmg`, `.pkg`, `.zip`).
+- **Linux packages** for Debian/Ubuntu (`Veil-linux-amd64.deb`), Fedora/RHEL (`Veil-linux-x86_64.rpm`), and universal `Veil-x86_64.AppImage`.
+- Cross-platform Unix PyInstaller build pipeline (`packager/build_unix.py`).
+
 ## 0.3.1 - 2026-12-06
 
 ### Changed

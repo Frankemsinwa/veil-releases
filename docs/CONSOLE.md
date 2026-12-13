@@ -36,7 +36,7 @@ docker run -d --name veil-console --restart unless-stopped \
   ghcr.io/frankemsinwa/veil-console:latest
 ```
 
-Without Docker (Python 3.11 or newer, using the console source that Enterprise customers receive):
+Without Docker (Python 3.11 or newer):
 
 ```bash
 pip install -r server/console/requirements.txt

@@ -1,39 +1,38 @@
-# Security policy
+# Security Policy
 
 ## Reporting a vulnerability
 
-Please **do not** open a public issue for security problems.
+Please do **not** open a public issue for security problems.
 
-Report privately through GitHub: **[Security → Report a vulnerability](https://github.com/Frankemsinwa/veil-releases/security/advisories/new)**. Only the maintainers can see the report.
+- Use GitHub's private advisory form: **Security → Report a vulnerability** on this repository, or
+- Email **frankemesinwa@gmail.com** with the subject `VEIL SECURITY`.
 
-Include the Veil version (`veil doctor` prints it), steps to reproduce and the impact you observed.
+Include the version (`veil doctor` prints it), steps to reproduce and the impact you observed.
 
 | Stage | Target |
 | :--- | :--- |
-| Acknowledgement | Within 3 business days |
-| Triage and severity | Within 7 days |
-| Fix for critical and high issues | As fast as possible, normally within 30 days |
+| Acknowledgement | within 3 business days |
+| Triage and severity assessment | within 7 days |
+| Fix for critical / high issues | as fast as possible, normally within 30 days |
 
-Reporters are credited in the release notes unless they prefer to stay anonymous. Good-faith research that follows this policy will not be pursued legally.
+We will credit reporters in the release notes unless you prefer to stay anonymous. Good-faith research within this policy will not be pursued legally.
 
 ## In scope
 
-- Detection bypasses that let a supported secret type reach a provider under the Strict policy
+- Detection bypasses that let a supported secret type reach a provider under the STRICT policy
 - Placeholder vault leaks (restored values reaching the provider or another session)
-- Credential routing errors, for example a Codex credential sent to a host other than the one that issued it
-- Requests forwarded without inspection (fail-open behaviour)
-- Weaknesses in the interception certificate: name constraints, key storage, rotation
-- Local API issues: DNS rebinding, cross-origin requests, state changes triggered from a web page
+- Weaknesses in the interception certificate (name constraints, key storage, rotation)
+- Local API issues: DNS rebinding, cross-origin requests, unauthenticated state changes from a web page
 - Audit ledger forgery that `veil audit --verify` fails to detect without access to the install key
 - Managed-policy bypass by a standard (non-admin) user
 - License server: payment verification, license issuance, webhook signature checks
-- Release pipeline and supply-chain issues, including checksum mismatches in this repository
+- Release pipeline / supply-chain issues
 
 ## Out of scope
 
-- Attacks that need code execution as the same Windows user or as an administrator (see the [threat model](docs/THREAT_MODEL.md))
+- Attacks that require code execution as the same OS user or as administrator (see docs/THREAT_MODEL.md)
 - Bypassing client-side license checks by modifying the binary
-- Missing detection for formats Veil does not claim to support (please file a [detection request](https://github.com/Frankemsinwa/veil-releases/issues/new?template=detection.yml))
+- Missing detection for formats Veil does not claim to support (feature requests are welcome)
 - Denial of service against your own local instance
 
 ## Supported versions
