@@ -234,3 +234,192 @@ kbd { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); 
 .demo-label, .compare thead th, .reqs b, .compare td::before, .rm span { text-transform: none; letter-spacing: 0; }
 .demo-label { font-size: 0.8125rem; }
 .compare thead th { font-family: var(--font-sans); font-weight: 500; font-size: 0.875rem; }
+
+/* ---------- 3D mouse-reactive hero parallax ---------- */
+.hero {
+  perspective: 1200px;
+  --px: 0;
+  --py: 0;
+  --mx: 50%;
+  --my: 38%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(640px circle at var(--mx) var(--my), rgba(35, 199, 132, 0.11), transparent 62%);
+  opacity: 0.85;
+  transition: opacity 0.4s var(--ease);
+}
+.hero-scene {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: translate3d(calc(var(--px) * -20px), calc(var(--py) * -14px), -60px) scale(1.06) rotateY(calc(var(--px) * 1.8deg)) rotateX(calc(var(--py) * -1.4deg));
+}
+.hero-copy {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 7px), 24px);
+}
+.hero .product {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: translate3d(calc(var(--px) * 16px), calc(var(--py) * 10px), 40px) rotateY(calc(var(--px) * 3.2deg)) rotateX(calc(var(--py) * -2.6deg));
+}
+.hero .product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(460px circle at var(--mx) var(--my), rgba(35, 199, 132, 0.08), transparent 65%);
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .hero-scene, .hero-copy, .hero .product { transform: none !important; will-change: auto; }
+  .hero::before, .hero .product::before { display: none; }
+}
+
+/* ---------- architectural section grid lines & abstract art ---------- */
+.section-grid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.section-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+.section-grid > .container { position: relative; z-index: 1; }
+
+.section-art {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+  color: var(--emerald);
+}
+.section-art svg { display: block; width: 100%; height: auto; }
+.art-prism { top: -18px; right: max(-40px, calc(50% - 660px)); width: min(520px, 48vw); }
+.art-lattice { top: 16px; right: max(-60px, calc(50% - 680px)); width: min(540px, 50vw); transform: rotate(-6deg); }
+.art-vault { top: 50%; right: max(-80px, calc(50% - 700px)); width: min(480px, 44vw); transform: translateY(-50%); }
+.art-pulse { top: 24px; left: 50%; width: min(920px, 92vw); transform: translateX(-50%); opacity: 0.52; }
+.art-fleet { top: -10px; right: max(-40px, calc(50% - 660px)); width: min(520px, 46vw); }
+@media (max-width: 820px) {
+  .section-art { opacity: 0.34; }
+  .art-prism, .art-lattice, .art-vault, .art-fleet { right: -120px; width: 340px; }
+}
+
+/* ---------- changelog timeline ---------- */
+.cl-timeline {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-left: 28px;
+}
+.cl-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--emerald), var(--line-2) 30%, var(--line) 100%);
+}
+.cl-entry {
+  position: relative;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: rgba(17, 18, 20, 0.85);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(10px);
+}
+.cl-entry::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--emerald);
+  box-shadow: 0 0 0 4px rgba(35, 199, 132, 0.14);
+}
+.cl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.cl-ver {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cl-date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+.cl-tag-link {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--emerald);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(35, 199, 132, 0.28);
+  background: var(--emerald-soft);
+}
+.cl-tag-link:hover { border-color: var(--emerald); }
+.cl-body { display: grid; gap: 18px; margin-top: 16px; }
+.cl-group ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.cl-group li b { color: var(--ink); font-weight: 500; }
+.cl-group code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.cl-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.cl-added { color: var(--emerald); border-color: rgba(35, 199, 132, 0.28); background: var(--emerald-soft); }
+.cl-changed { color: #7cc4ff; border-color: rgba(124, 196, 255, 0.28); background: rgba(124, 196, 255, 0.1); }
+.cl-fixed { color: #f0c67a; border-color: rgba(240, 198, 122, 0.28); background: rgba(240, 198, 122, 0.1); }
+.cl-security { color: #e2a4ff; border-color: rgba(226, 164, 255, 0.28); background: rgba(226, 164, 255, 0.1); }

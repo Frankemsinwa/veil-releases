@@ -63,18 +63,18 @@
         <div class="hero-copy">
           <a class="pill reveal" href="#console"><span class="pill-tag">New</span><span>Veil Console<span class="pill-long">: manage every computer from one dashboard</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <h1 class="reveal reveal-d1">Use any AI.<br />Keep every secret on your machine.</h1>
-          <p class="lede reveal reveal-d2">Veil runs on your computer and checks everything your AI tools send. Passwords and API keys are stopped. Names, emails and card numbers are swapped for safe stand-ins, and the real values are put back in the answer, so your tools keep working.</p>
+          <p class="lede reveal reveal-d2">Runs locally between your AI tools and the cloud. Live keys are blocked; names, emails, and cards are masked and restored in the reply.</p>
           <div class="hero-actions reveal reveal-d3">
-            <a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3V5.1Zm0 13.8 7.4 1.1v-7H3v5.9Zm8.3 1.2L21 21.5V13h-9.7v7.1Zm0-16.2V11H21V2.5l-9.7 1.4Z"/></svg>
-              Download for Windows
+            <a class="btn btn-primary btn-lg" href="download.html" data-os-cta>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>Download Veil</span>
             </a>
             <a class="btn btn-ghost btn-lg" href="#demo">See it catch a secret</a>
           </div>
           <div class="hero-meta reveal reveal-d3">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checked on your computer, never in our cloud</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>If anything goes wrong, nothing is sent</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows, macOS &amp; Linux</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan · No account needed</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fail-closed: nothing is sent on error</span>
           </div>
         </div>
 
@@ -145,7 +145,25 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section" id="how">
+    <section class="section section-grid" id="how">
+      <div class="section-art art-prism" aria-hidden="true">
+        <svg viewBox="0 0 420 260" fill="none">
+          <defs>
+            <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#23c784" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#23c784" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 72 H178 M24 114 H178 M24 156 H178 M24 198 H178" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 5"/>
+          <rect x="180" y="34" width="58" height="196" rx="10" fill="url(#gPrism)" stroke="rgba(35,199,132,0.45)" stroke-width="1.2"/>
+          <line x1="209" y1="22" x2="209" y2="242" stroke="#23c784" stroke-opacity="0.7" stroke-width="1.4"/>
+          <rect x="258" y="62" width="128" height="20" rx="5" stroke="rgba(35,199,132,0.35)" fill="rgba(35,199,132,0.08)"/>
+          <rect x="258" y="104" width="96" height="20" rx="5" stroke="rgba(255,255,255,0.14)" fill="rgba(255,255,255,0.02)"/>
+          <rect x="258" y="146" width="114" height="20" rx="5" stroke="rgba(35,199,132,0.35)" fill="rgba(35,199,132,0.08)"/>
+          <rect x="258" y="188" width="84" height="20" rx="5" stroke="rgba(255,255,255,0.14)" fill="rgba(255,255,255,0.02)"/>
+          <circle cx="180" cy="72" r="3" fill="#23c784"/><circle cx="180" cy="156" r="3" fill="#23c784"/>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">How it works</span>
@@ -186,13 +204,34 @@
             <p class="demo-note">The real app adds many more checks, including your own word lists and matching against documents you mark as confidential.</p>
           </div>
         </div>
+        <div class="hero-actions reveal" style="margin-top:24px">
+          <a class="btn btn-primary" href="download.html">Install Veil free</a>
+          <a class="link-arrow" href="changelog.html">See what's new in v0.3.4 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </section>
 
     <div class="container"><div class="divider"></div></div>
 
     <!-- DEVELOPERS -->
-    <section class="section" id="developers">
+    <section class="section section-grid" id="developers">
+      <div class="section-art art-lattice" aria-hidden="true">
+        <svg viewBox="0 0 440 280" fill="none">
+          <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+            <path d="M90 56 L220 128 L350 56 L220 200 Z"/>
+            <path d="M140 220 L220 128 L310 220"/>
+            <path d="M52 140 L220 128 L388 140"/>
+          </g>
+          <circle cx="220" cy="128" r="28" stroke="#23c784" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+          <circle cx="220" cy="128" r="8" fill="#23c784" fill-opacity="0.8"/>
+          <circle cx="90" cy="56" r="4" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="350" cy="56" r="4" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="140" cy="220" r="4" fill="#23c784" fill-opacity="0.65"/>
+          <circle cx="310" cy="220" r="4" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="52" cy="140" r="3.5" fill="#23c784" fill-opacity="0.5"/>
+          <circle cx="388" cy="140" r="3.5" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Built for developers</span>
@@ -266,7 +305,17 @@
     <div class="container"><div class="divider"></div></div>
 
     <!-- SECURITY -->
-    <section class="section" id="security">
+    <section class="section section-grid" id="security">
+      <div class="section-art art-vault" aria-hidden="true">
+        <svg viewBox="0 0 380 380" fill="none">
+          <circle cx="190" cy="190" r="154" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="190" cy="190" r="122" stroke="rgba(35,199,132,0.28)" stroke-width="1.2" stroke-dasharray="10 8"/>
+          <circle cx="190" cy="190" r="88" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 6"/>
+          <circle cx="190" cy="190" r="52" stroke="#23c784" stroke-opacity="0.55" stroke-width="1.4" fill="rgba(35,199,132,0.05)"/>
+          <path d="M190 24 V52 M190 328 V356 M24 190 H52 M328 190 H356" stroke="#23c784" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M174 184 V174 A16 16 0 0 1 206 174 V184 M168 184 H212 V214 H168 Z" stroke="#23c784" stroke-opacity="0.75" stroke-width="1.4"/>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Security architecture</span>
@@ -286,11 +335,20 @@
     </section>
 
     <!-- EDGE -->
-    <section class="section" id="edge">
+    <section class="section section-grid" id="edge">
+      <div class="section-art art-pulse" aria-hidden="true">
+        <svg viewBox="0 0 880 180" fill="none">
+          <path d="M20 90 Q140 20 260 90 T440 90 T620 90 T860 90" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+          <path d="M20 90 Q140 155 260 90 T440 90 T620 90 T860 90" stroke="rgba(35,199,132,0.34)" stroke-width="1.2"/>
+          <path d="M20 90 Q220 50 440 90 T860 90" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="440" y1="14" x2="440" y2="166" stroke="#23c784" stroke-opacity="0.5" stroke-dasharray="4 4"/>
+          <circle cx="440" cy="90" r="6" fill="#23c784" fill-opacity="0.85"/>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Why Veil</span>
-          <h2 class="h-section">Five things you only get together with Veil</h2>
+          <h2 class="h-section">Local speed, working replies, zero cloud risk</h2>
           <p class="lede">Each one exists somewhere else. As far as we can find, no other product offers all five in one install.</p>
         </div>
         <div class="edge-grid">
@@ -305,11 +363,11 @@
     </section>
 
     <!-- COMPARE -->
-    <section class="section" id="compare" data-pt="0">
+    <section class="section section-grid" id="compare" data-pt="0">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">How Veil compares</span>
-          <h2 class="h-section">Different design, different strengths</h2>
+          <h2 class="h-section">Local inspection vs. cloud proxies</h2>
           <p class="lede">The big platforms send your data to their cloud to be checked. Veil checks it on your own computer, and now gives your company a console you host yourself. Here is an honest side-by-side, based on each vendor's public pages.</p>
         </div>
         <div class="compare-wrap reveal">
@@ -368,7 +426,23 @@
     <div class="container"><div class="divider"></div></div>
 
     <!-- CONSOLE -->
-    <section class="section" id="console">
+    <section class="section section-grid" id="console">
+      <div class="section-art art-fleet" aria-hidden="true">
+        <svg viewBox="0 0 440 260" fill="none">
+          <g stroke="rgba(35,199,132,0.28)" stroke-width="1">
+            <line x1="220" y1="120" x2="88" y2="54"/><line x1="220" y1="120" x2="358" y2="52"/>
+            <line x1="220" y1="120" x2="64" y2="178"/><line x1="220" y1="120" x2="372" y2="188"/>
+            <line x1="220" y1="120" x2="220" y2="230"/>
+          </g>
+          <rect x="196" y="96" width="48" height="48" rx="10" fill="rgba(35,199,132,0.1)" stroke="#23c784" stroke-opacity="0.6"/>
+          <circle cx="220" cy="120" r="6" fill="#23c784"/>
+          <rect x="74" y="40" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
+          <rect x="344" y="38" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
+          <rect x="50" y="164" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
+          <rect x="358" y="174" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
+          <rect x="206" y="216" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(35,199,132,0.35)"/>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">New in 0.3 &middot; Veil Console</span>
@@ -417,7 +491,7 @@
     </section>
 
     <!-- PRICING -->
-    <section class="section" id="pricing" data-pt="0">
+    <section class="section section-grid" id="pricing" data-pt="0">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Pricing</span>
@@ -484,7 +558,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" data-pt="0">
+    <section class="section section-grid" id="faq" data-pt="0">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Questions</span>
@@ -498,7 +572,7 @@
           <details><summary>Does Veil have a SOC 2 report?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Not yet, and we will not pretend otherwise. A SOC 2 report can only come from an independent audit firm, and that audit is on our roadmap. Because your text never reaches Veil and the console runs on your server, Veil adds very little to your own audit. Our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness map</a> shows which of your controls Veil helps prove.</div></div></details>
           <details><summary>Where does the Veil Console run, and what can it see?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>On your own server or cloud account, using Docker. It never contacts Veil. Computers send it counts, data types, results and the computer name, never what people typed or the values Veil hid.</div></div></details>
           <details><summary>Why does Windows warn me when I run the installer?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Our installers are not code-signed yet, so Windows SmartScreen may show a warning. Every release publishes SHA-256 checksums and a software bill of materials. The <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">verification guide</a> shows how to check your download.</div></div></details>
-          <details><summary>Is there a Mac or Linux version?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>The desktop app supports Windows 10 and 11 today. Mac and Linux apps are on the roadmap. The Veil Console already runs on any Linux server.</div></div></details>
+          <details><summary>Is there a Mac or Linux version?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>The Windows desktop app (v0.3.4) is available now. Native macOS and Linux installers are coming soon and go live on January 1st. The Veil Console already runs on any Linux server via Docker.</div></div></details>
         </div>
       </div>
     </section>
@@ -510,8 +584,8 @@
         <h2><span class="grad">Ship with AI.</span> <span class="accent">Keep the secrets.</span></h2>
         <p class="lede">Install in under a minute. Connect Codex, Cursor or Claude Code with one click. Bring your whole company with the Veil Console.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/Frankemsinwa/veil-releases/releases/latest/download/VeilSetup.exe">Download VeilSetup.exe</a>
-          <a class="btn btn-ghost btn-lg" href="download.html">All downloads</a>
+          <a class="btn btn-primary btn-lg" href="download.html" data-os-cta><span>Download Veil</span></a>
+          <a class="btn btn-ghost btn-lg" href="changelog.html">Release notes</a>
         </div>
       </div>
     </section>
@@ -527,7 +601,7 @@
         <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#developers">Developers</a></li><li><a href="#console">Veil Console</a></li><li><a href="#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
         <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
         <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
-        <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
+        <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span>© 2026 Veil. All rights reserved.</span><span class="mono">Checked on your computer, not in our cloud</span></div>
     </div>

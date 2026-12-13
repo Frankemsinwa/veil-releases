@@ -118,4 +118,42 @@
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.15 }).observe(root);
   }
   play(0);
+
+  /* 3D mouse-reactive parallax for the hero stage */
+  var hero = document.querySelector(".hero");
+  var hoverOk = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  if (hero && !reduce && hoverOk) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, mx = 50, my = 38, tmx = 50, tmy = 38, raf = 0;
+    var tick = function () {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      mx += (tmx - mx) * 0.12;
+      my += (tmy - my) * 0.12;
+      hero.style.setProperty("--px", cx.toFixed(4));
+      hero.style.setProperty("--py", cy.toFixed(4));
+      hero.style.setProperty("--mx", mx.toFixed(2) + "%");
+      hero.style.setProperty("--my", my.toFixed(2) + "%");
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 || Math.abs(tmx - mx) > 0.05 || Math.abs(tmy - my) > 0.05) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+    var kick = function () { if (!raf) raf = requestAnimationFrame(tick); };
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var rx = (e.clientX - r.left) / r.width;
+      var ry = (e.clientY - r.top) / r.height;
+      tx = Math.max(-1, Math.min(1, (rx - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, (ry - 0.5) * 2));
+      tmx = rx * 100;
+      tmy = ry * 100;
+      kick();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function () {
+      tx = 0; ty = 0; tmx = 50; tmy = 38;
+      kick();
+    }, { passive: true });
+  }
 })();

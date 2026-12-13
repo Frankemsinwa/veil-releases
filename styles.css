@@ -506,3 +506,8 @@ img { max-width: 100%; height: auto; }
 .price-notes span { color: var(--ink-2); font-size: var(--text-sm); line-height: 1.55; }
 @media (max-width: 1080px) { .price-notes { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 680px) { .price-notes { grid-template-columns: 1fr; } }
+
+
+/* Platform marks on the download cards */
+.platform-icons{display:flex;align-items:center;gap:10px;min-height:34px;margin-bottom:10px}
+.platform-icons img{display:block;object-fit:contain;max-width:30px;max-height:30px}

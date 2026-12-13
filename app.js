@@ -57,43 +57,11 @@
     });
   });
 
-  /* hero interception loop */
-  var body = document.getElementById("interceptBody");
-  var status = document.getElementById("interceptStatus");
-  var lat = document.getElementById("interceptLat");
-  if (body && status) {
-    var scenes = [
-      { route: "codex → api.openai.com", parts: ["Fix the webhook for ", ["ada@northwind.io", "[EMAIL_001]"], ". Use ", ["sk_" + "live_51Hx…9Qz", "[STRIPE_KEY_001]"], " and ping ", ["10.4.18.22", "[IPV4_001]"]] },
-      { route: "cursor → api.openai.com", parts: ["Why does ", ["postgres://app:Tr0ub4dor@db.internal/prod", "[DATABASE_URI_001]"], " time out for user ", ["chidi.okafor@acme.ng", "[EMAIL_001]"], "?"] },
-      { route: "chatgpt.com", parts: ["Draft a reply to the customer with BVN ", ["22145678901", "[NIGERIA_BVN_001]"], " and phone ", ["+234 803 555 0142", "[PHONE_001]"], "."] }
-    ];
-    var head = body.parentElement.querySelector(".intercept-head b");
-    var i = 0;
-    var render = function (scene, safe) {
-      body.innerHTML = "";
-      scene.parts.forEach(function (p) {
-        if (typeof p === "string") { body.appendChild(document.createTextNode(p)); return; }
-        var s = document.createElement("span");
-        s.className = "tok " + (safe ? "ph" : "raw");
-        s.textContent = safe ? p[1] : p[0];
-        body.appendChild(s);
-      });
-    };
-    var play = function () {
-      var scene = scenes[i % scenes.length]; i++;
-      if (head) head.textContent = scene.route;
-      render(scene, false);
-      status.className = "status scan"; status.textContent = "Inspecting";
-      setTimeout(function () {
-        var n = scene.parts.filter(function (p) { return typeof p !== "string"; }).length;
-        render(scene, true);
-        status.className = "status safe"; status.textContent = n + " protected";
-        if (lat) lat.textContent = (0.2 + Math.random() * 0.5).toFixed(1) + " ms";
-      }, 1500);
-    };
-    play();
-    if (!reduce) setInterval(play, 5200);
-    else render(scenes[0], true);
+  /* OS-aware download CTA labels */
+  var ua = navigator.userAgent || "";
+  var osLabel = /Mac/i.test(ua) ? "Download for macOS" : (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) ? "Download for Linux" : /Win/i.test(ua) ? "Download for Windows" : "";
+  if (osLabel) {
+    document.querySelectorAll("[data-os-cta] span").forEach(function (el) { el.textContent = osLabel; });
   }
 
   /* in-browser demo (subset of detectors) */
