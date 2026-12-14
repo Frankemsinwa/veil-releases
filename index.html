@@ -5,17 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Veil | Stop secrets and personal data leaking into AI tools</title>
   <meta name="description" content="Veil runs on your computer and stops passwords, API keys and personal data from reaching OpenAI, Anthropic or Google, then puts the real values back in the reply. Works with Codex, Cursor, Claude Code and ChatGPT. Manage every computer from a self-hosted console." />
-  <link rel="canonical" href="https://frankemsinwa.github.io/veil-releases/" />
+  <link rel="canonical" href="https://veilprivacy.pro/" />
   <meta name="theme-color" content="#060708" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="AI privacy gateway, prevent API key leak, redact PII ChatGPT, Cursor data loss prevention, Codex privacy proxy, Claude Code DLP, local AI security, VeilPrivacy" />
+  <meta property="og:site_name" content="Veil" />
   <meta property="og:title" content="Veil | Use any AI. Keep every secret on your machine." />
   <meta property="og:description" content="A local privacy gateway for Codex, Cursor, Claude Code, ChatGPT and more. Secrets are blocked, personal data is swapped for placeholders, and the real values return in the reply." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://frankemsinwa.github.io/veil-releases/" />
-  <meta property="og:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
+  <meta property="og:url" content="https://veilprivacy.pro/" />
+  <meta property="og:image" content="https://veilprivacy.pro/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://frankemsinwa.github.io/veil-releases/assets/og.png" />
+  <meta name="twitter:title" content="Veil | Use any AI. Keep every secret on your machine." />
+  <meta name="twitter:description" content="Local AI data-loss-prevention gateway for Codex, Cursor, Claude Code, and ChatGPT." />
+  <meta name="twitter:image" content="https://veilprivacy.pro/assets/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "VeilPrivacy Technologies",
+        "url": "https://veilprivacy.pro/",
+        "logo": "https://veilprivacy.pro/assets/veil-mark.png",
+        "sameAs": ["https://github.com/Frankemsinwa/veil-releases"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Veil",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+        "url": "https://veilprivacy.pro/",
+        "downloadUrl": "https://veilprivacy.pro/download.html",
+        "softwareVersion": "0.3.4",
+        "description": "Local AI privacy gateway that blocks API keys and masks personal data on your computer before prompts reach AI providers, then restores real values in the reply.",
+        "offers": [
+          { "@type": "Offer", "name": "Community", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Enterprise", "price": "18", "priceCurrency": "USD" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,29 +180,15 @@
 
     <!-- HOW IT WORKS -->
     <section class="section section-grid" id="how">
-      <div class="section-art art-prism" aria-hidden="true">
-        <svg viewBox="0 0 420 260" fill="none">
-          <defs>
-            <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#23c784" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#23c784" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M24 72 H178 M24 114 H178 M24 156 H178 M24 198 H178" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 5"/>
-          <rect x="180" y="34" width="58" height="196" rx="10" fill="url(#gPrism)" stroke="rgba(35,199,132,0.45)" stroke-width="1.2"/>
-          <line x1="209" y1="22" x2="209" y2="242" stroke="#23c784" stroke-opacity="0.7" stroke-width="1.4"/>
-          <rect x="258" y="62" width="128" height="20" rx="5" stroke="rgba(35,199,132,0.35)" fill="rgba(35,199,132,0.08)"/>
-          <rect x="258" y="104" width="96" height="20" rx="5" stroke="rgba(255,255,255,0.14)" fill="rgba(255,255,255,0.02)"/>
-          <rect x="258" y="146" width="114" height="20" rx="5" stroke="rgba(35,199,132,0.35)" fill="rgba(35,199,132,0.08)"/>
-          <rect x="258" y="188" width="84" height="20" rx="5" stroke="rgba(255,255,255,0.14)" fill="rgba(255,255,255,0.02)"/>
-          <circle cx="180" cy="72" r="3" fill="#23c784"/><circle cx="180" cy="156" r="3" fill="#23c784"/>
-        </svg>
-      </div>
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">How it works</span>
           <h2 class="h-section">What happens the moment you hit send</h2>
           <p class="lede">Veil sits between your AI tool and the AI company, on your own computer. Every message goes through four quick steps. If any step fails, the message is not sent.</p>
+        </div>
+        <div class="art-banner reveal">
+          <img src="assets/art-how.webp" alt="Refractive frosted-glass prism splitting and restoring light beams" loading="lazy" />
+          <span class="art-caption">Check &rarr; Decide &rarr; Hide &rarr; Restore</span>
         </div>
         <div class="pipeline">
           <div class="step reveal"><span class="step-n">01</span><div class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Check</h3><p>Everything is read on your computer: what you typed, hidden instructions, and files your coding agent just opened.</p></div>
@@ -215,28 +235,16 @@
 
     <!-- DEVELOPERS -->
     <section class="section section-grid" id="developers">
-      <div class="section-art art-lattice" aria-hidden="true">
-        <svg viewBox="0 0 440 280" fill="none">
-          <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
-            <path d="M90 56 L220 128 L350 56 L220 200 Z"/>
-            <path d="M140 220 L220 128 L310 220"/>
-            <path d="M52 140 L220 128 L388 140"/>
-          </g>
-          <circle cx="220" cy="128" r="28" stroke="#23c784" stroke-opacity="0.45" stroke-dasharray="5 4"/>
-          <circle cx="220" cy="128" r="8" fill="#23c784" fill-opacity="0.8"/>
-          <circle cx="90" cy="56" r="4" fill="rgba(255,255,255,0.35)"/>
-          <circle cx="350" cy="56" r="4" fill="rgba(255,255,255,0.35)"/>
-          <circle cx="140" cy="220" r="4" fill="#23c784" fill-opacity="0.65"/>
-          <circle cx="310" cy="220" r="4" fill="rgba(255,255,255,0.35)"/>
-          <circle cx="52" cy="140" r="3.5" fill="#23c784" fill-opacity="0.5"/>
-          <circle cx="388" cy="140" r="3.5" fill="rgba(255,255,255,0.3)"/>
-        </svg>
-      </div>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Built for developers</span>
-          <h2 class="h-section">Covers the coding agents, not just the chat box</h2>
-          <p class="lede">Most AI protection tools only watch the browser. But developers leak keys through coding agents that open files and run commands. Veil plugs into those agents directly.</p>
+        <div class="section-split">
+          <div class="section-head reveal">
+            <span class="eyebrow">Built for developers</span>
+            <h2 class="h-section">Covers the coding agents, not just the chat box</h2>
+            <p class="lede">Most AI protection tools only watch the browser. But developers leak keys through coding agents that open files and run commands. Veil plugs into those agents directly.</p>
+          </div>
+          <div class="art-frame reveal reveal-d1">
+            <img src="assets/art-developers.webp" alt="Isometric smoked-glass conduits routing emerald light through a central prism core" loading="lazy" />
+          </div>
         </div>
         <div class="bento">
           <article class="card span-4 reveal">
@@ -306,21 +314,16 @@
 
     <!-- SECURITY -->
     <section class="section section-grid" id="security">
-      <div class="section-art art-vault" aria-hidden="true">
-        <svg viewBox="0 0 380 380" fill="none">
-          <circle cx="190" cy="190" r="154" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-          <circle cx="190" cy="190" r="122" stroke="rgba(35,199,132,0.28)" stroke-width="1.2" stroke-dasharray="10 8"/>
-          <circle cx="190" cy="190" r="88" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 6"/>
-          <circle cx="190" cy="190" r="52" stroke="#23c784" stroke-opacity="0.55" stroke-width="1.4" fill="rgba(35,199,132,0.05)"/>
-          <path d="M190 24 V52 M190 328 V356 M24 190 H52 M328 190 H356" stroke="#23c784" stroke-opacity="0.45" stroke-width="1.2"/>
-          <path d="M174 184 V174 A16 16 0 0 1 206 174 V184 M168 184 H212 V214 H168 Z" stroke="#23c784" stroke-opacity="0.75" stroke-width="1.4"/>
-        </svg>
-      </div>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Security architecture</span>
-          <h2 class="h-section">Built to be checked, with the limits written down</h2>
-          <p class="lede">A security tool earns trust by being honest about what it cannot do. Each protection below lists its limit, and the full details are in our published threat model.</p>
+        <div class="section-split">
+          <div class="section-head reveal">
+            <span class="eyebrow">Security architecture</span>
+            <h2 class="h-section">Built to be checked, with the limits written down</h2>
+            <p class="lede">A security tool earns trust by being honest about what it cannot do. Each protection below lists its limit, and the full details are in our published threat model.</p>
+          </div>
+          <div class="art-frame art-square reveal reveal-d1">
+            <img src="assets/art-security.webp" alt="Obsidian monolith protected behind concentric layers of smoked and frosted glass" loading="lazy" />
+          </div>
         </div>
         <div class="sec-grid">
           <div class="sec reveal"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Stays on your computer</h3><p>Veil only accepts connections from your own computer, refuses requests from websites, and never sends your text to a Veil server.</p><p class="limit"><b>Limit:</b> other programs on the same computer can still call it.</p></div>
@@ -336,20 +339,15 @@
 
     <!-- EDGE -->
     <section class="section section-grid" id="edge">
-      <div class="section-art art-pulse" aria-hidden="true">
-        <svg viewBox="0 0 880 180" fill="none">
-          <path d="M20 90 Q140 20 260 90 T440 90 T620 90 T860 90" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
-          <path d="M20 90 Q140 155 260 90 T440 90 T620 90 T860 90" stroke="rgba(35,199,132,0.34)" stroke-width="1.2"/>
-          <path d="M20 90 Q220 50 440 90 T860 90" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-          <line x1="440" y1="14" x2="440" y2="166" stroke="#23c784" stroke-opacity="0.5" stroke-dasharray="4 4"/>
-          <circle cx="440" cy="90" r="6" fill="#23c784" fill-opacity="0.85"/>
-        </svg>
-      </div>
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Why Veil</span>
           <h2 class="h-section">Local speed, working replies, zero cloud risk</h2>
           <p class="lede">Each one exists somewhere else. As far as we can find, no other product offers all five in one install.</p>
+        </div>
+        <div class="art-banner reveal">
+          <img src="assets/art-edge.webp" alt="High-speed light streaks passing through a vertical emerald frosted-glass threshold plane" loading="lazy" />
+          <span class="art-caption">&lt;0.1 ms local inspection &middot; zero cloud round-trip</span>
         </div>
         <div class="edge-grid">
           <div class="edge reveal"><span class="edge-n">01</span><h3>Your text never leaves your computer</h3><p>Checks happen on the computer itself. There is no Veil cloud to trust, breach or subpoena.</p></div>
@@ -427,27 +425,16 @@
 
     <!-- CONSOLE -->
     <section class="section section-grid" id="console">
-      <div class="section-art art-fleet" aria-hidden="true">
-        <svg viewBox="0 0 440 260" fill="none">
-          <g stroke="rgba(35,199,132,0.28)" stroke-width="1">
-            <line x1="220" y1="120" x2="88" y2="54"/><line x1="220" y1="120" x2="358" y2="52"/>
-            <line x1="220" y1="120" x2="64" y2="178"/><line x1="220" y1="120" x2="372" y2="188"/>
-            <line x1="220" y1="120" x2="220" y2="230"/>
-          </g>
-          <rect x="196" y="96" width="48" height="48" rx="10" fill="rgba(35,199,132,0.1)" stroke="#23c784" stroke-opacity="0.6"/>
-          <circle cx="220" cy="120" r="6" fill="#23c784"/>
-          <rect x="74" y="40" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
-          <rect x="344" y="38" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
-          <rect x="50" y="164" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
-          <rect x="358" y="174" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.16)"/>
-          <rect x="206" y="216" width="28" height="28" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(35,199,132,0.35)"/>
-        </svg>
-      </div>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">New in 0.3 &middot; Veil Console</span>
-          <h2 class="h-section">Every computer in your company, on one screen</h2>
-          <p class="lede">See who is protected, set the rules once for everyone, and get an alert the moment something is wrong. The console runs on your own server, so your data never comes to us.</p>
+        <div class="section-split">
+          <div class="section-head reveal">
+            <span class="eyebrow">New in 0.3 &middot; Veil Console</span>
+            <h2 class="h-section">Every computer in your company, on one screen</h2>
+            <p class="lede">See who is protected, set the rules once for everyone, and get an alert the moment something is wrong. The console runs on your own server, so your data never comes to us.</p>
+          </div>
+          <div class="art-frame reveal reveal-d1">
+            <img src="assets/art-console.webp" alt="Constellation of frosted-glass monolith nodes linked by emerald filaments to a central beacon" loading="lazy" />
+          </div>
         </div>
         <div class="console-shot reveal">
           <div class="window">
