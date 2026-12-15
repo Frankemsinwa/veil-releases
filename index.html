@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Veil | Stop secrets and personal data leaking into AI tools</title>
-  <meta name="description" content="Veil runs on your computer and stops passwords, API keys and personal data from reaching OpenAI, Anthropic or Google, then puts the real values back in the reply. Works with Codex, Cursor, Claude Code and ChatGPT. Manage every computer from a self-hosted console." />
+  <title>Local AI Privacy Gateway for Developers &amp; Teams | Veil</title>
+  <meta name="description" content="Protect API keys, credentials and personal data in AI prompts and coding-agent traffic. Veil is available for Windows, with macOS and Linux desktop releases scheduled for January 1, 2027." />
   <link rel="canonical" href="https://veilprivacy.pro/" />
   <meta name="theme-color" content="#060708" />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="AI privacy gateway, prevent API key leak, redact PII ChatGPT, Cursor data loss prevention, Codex privacy proxy, Claude Code DLP, local AI security, VeilPrivacy" />
   <meta property="og:site_name" content="Veil" />
-  <meta property="og:title" content="Veil | Use any AI. Keep every secret on your machine." />
-  <meta property="og:description" content="A local privacy gateway for Codex, Cursor, Claude Code, ChatGPT and more. Secrets are blocked, personal data is swapped for placeholders, and the real values return in the reply." />
+  <meta property="og:title" content="Local AI Privacy Gateway for Developers &amp; Teams | Veil" />
+  <meta property="og:description" content="A local AI privacy gateway that blocks exposed credentials, masks personal data and restores placeholders in AI replies. Protect routed traffic from Codex, Cursor, Claude Code and more." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://veilprivacy.pro/" />
   <meta property="og:image" content="https://veilprivacy.pro/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Veil | Use any AI. Keep every secret on your machine." />
-  <meta name="twitter:description" content="Local AI data-loss-prevention gateway for Codex, Cursor, Claude Code, and ChatGPT." />
+  <meta name="twitter:title" content="Local AI Privacy Gateway for Developers &amp; Teams | Veil" />
+  <meta name="twitter:description" content="Protect credentials and personal data in AI prompts and coding-agent traffic with local inspection, blocking and reversible redaction." />
   <meta name="twitter:image" content="https://veilprivacy.pro/assets/og.png" />
   <script type="application/ld+json">
   {
@@ -27,7 +26,8 @@
     "@graph": [
       {
         "@type": "Organization",
-        "name": "VeilPrivacy Technologies",
+        "name": "Veil",
+        "legalName": "VeilPrivacy Technologies",
         "url": "https://veilprivacy.pro/",
         "logo": "https://veilprivacy.pro/assets/veil-mark.png",
         "sameAs": ["https://github.com/Frankemsinwa/veil-releases"]
@@ -36,11 +36,11 @@
         "@type": "SoftwareApplication",
         "name": "Veil",
         "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+        "operatingSystem": "Windows 10, Windows 11",
         "url": "https://veilprivacy.pro/",
         "downloadUrl": "https://veilprivacy.pro/download.html",
-        "softwareVersion": "0.3.4",
-        "description": "Local AI privacy gateway that blocks API keys and masks personal data on your computer before prompts reach AI providers, then restores real values in the reply.",
+        "description": "Local AI privacy gateway that inspects routed AI requests on the user’s computer, blocks detected credentials, masks personal data with placeholders and restores values in responses.",
+        "featureList": ["Local inspection of routed AI prompts and tool outputs", "Credential and API key blocking", "Personal data redaction with reversible placeholders", "Response restoration including streaming replies", "Tamper-evident activity receipts", "Self-hosted fleet management console"],
         "offers": [
           { "@type": "Offer", "name": "Community", "price": "0", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD" },
@@ -73,6 +73,8 @@
         <a href="#console">Console</a>
         <a href="#compare">Compare</a>
         <a href="#pricing">Pricing</a>
+        <a href="ai-data-loss-prevention.html">AI DLP</a>
+        <a href="ai-coding-agent-security.html">Coding agent security</a>
         <a href="trust.html">Trust</a>
         <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
       </nav>
@@ -97,7 +99,7 @@
         <div class="hero-copy">
           <a class="pill reveal" href="#console"><span class="pill-tag">New</span><span>Veil Console<span class="pill-long">: manage every computer from one dashboard</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <h1 class="reveal reveal-d1">Use any AI.<br />Keep every secret on your machine.</h1>
-          <p class="lede reveal reveal-d2">Runs locally between your AI tools and the cloud. Live keys are blocked; names, emails, and cards are masked and restored in the reply.</p>
+          <p class="lede reveal reveal-d2">Veil is a local AI privacy gateway between supported AI tools and their providers. It blocks detected live credentials, masks personal data with placeholders and restores those values in replies, while keeping inspection on your computer. The Windows desktop app is available now; macOS and Linux desktop releases are scheduled for January 1, 2027.</p>
           <div class="hero-actions reveal reveal-d3">
             <a class="btn btn-primary btn-lg" href="download.html" data-os-cta>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -106,7 +108,7 @@
             <a class="btn btn-ghost btn-lg" href="#demo">See it catch a secret</a>
           </div>
           <div class="hero-meta reveal reveal-d3">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows, macOS &amp; Linux</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows available now · macOS &amp; Linux January 1</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Community plan · No account needed</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fail-closed: nothing is sent on error</span>
           </div>
@@ -559,7 +561,7 @@
           <details><summary>Does Veil have a SOC 2 report?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Not yet, and we will not pretend otherwise. A SOC 2 report can only come from an independent audit firm, and that audit is on our roadmap. Because your text never reaches Veil and the console runs on your server, Veil adds very little to your own audit. Our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness map</a> shows which of your controls Veil helps prove.</div></div></details>
           <details><summary>Where does the Veil Console run, and what can it see?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>On your own server or cloud account, using Docker. It never contacts Veil. Computers send it counts, data types, results and the computer name, never what people typed or the values Veil hid.</div></div></details>
           <details><summary>Why does Windows warn me when I run the installer?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Our installers are not code-signed yet, so Windows SmartScreen may show a warning. Every release publishes SHA-256 checksums and a software bill of materials. The <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">verification guide</a> shows how to check your download.</div></div></details>
-          <details><summary>Is there a Mac or Linux version?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>The Windows desktop app (v0.3.4) is available now. Native macOS and Linux installers are coming soon and go live on January 1st. The Veil Console already runs on any Linux server via Docker.</div></div></details>
+          <details><summary>Does Veil support macOS and Linux?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><div>Windows is available now. Native macOS installers for Apple Silicon and Intel, plus Linux packages for Debian/Ubuntu, Fedora/RHEL and an AppImage, are scheduled for January 1, 2027. Visit the <a href="download.html">download page</a> for availability updates.</div></div></details>
         </div>
       </div>
     </section>
@@ -586,7 +588,7 @@
           <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
         </div>
         <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#developers">Developers</a></li><li><a href="#console">Veil Console</a></li><li><a href="#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
-        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="ai-data-loss-prevention.html">AI data loss prevention</a></li><li><a href="ai-coding-agent-security.html">AI coding agent security</a></li><li><a href="guides/protect-api-keys-ai-coding-agents.html">Guide: protect API keys in AI agents</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
         <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>

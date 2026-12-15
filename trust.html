@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Trust center | Veil</title>
-  <meta name="description" content="What Veil sees, where your data goes, how Veil is built and our honest SOC 2 status." />
+  <title>Veil Security &amp; Privacy Trust Center</title>
+  <meta name="description" content="Review Veil’s local AI data protection architecture, data flows, update checks, release verification and current SOC 2 status. Clear security claims and known limitations." />
   <meta name="theme-color" content="#060708" />
   <link rel="canonical" href="https://veilprivacy.pro/trust.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Veil" />
-  <meta property="og:title" content="Trust center | Veil" />
-  <meta property="og:description" content="What Veil sees, where your data goes, our CAC business registration, and how Veil is built." />
+  <meta property="og:title" content="Veil Security &amp; Privacy Trust Center" />
+  <meta property="og:description" content="Review Veil’s local AI data protection architecture, data flows, update checks, release verification and current SOC 2 status." />
   <meta property="og:url" content="https://veilprivacy.pro/trust.html" />
   <meta property="og:image" content="https://veilprivacy.pro/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Veil Security & Privacy Trust Center" />
+  <meta name="twitter:description" content="Review Veil’s local AI data protection architecture, data flows, update checks, release verification and current SOC 2 status. Clear security claims and known limitations." />
   <meta name="twitter:image" content="https://veilprivacy.pro/assets/og.png" />
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +40,8 @@
         <a href="index.html#console">Console</a>
         <a href="index.html#compare">Compare</a>
         <a href="index.html#pricing">Pricing</a>
+        <a href="ai-data-loss-prevention.html">AI DLP</a>
+        <a href="ai-coding-agent-security.html">Coding agents</a>
         <a href="trust.html">Trust</a>
         <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
       </nav>
@@ -90,7 +94,7 @@
             </tbody>
           </table>
         </div>
-        <p class="console-note reveal">Veil has no usage tracking and no analytics, and it does not phone home. Full details are in our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md">privacy notice</a>.</p>
+        <p class="console-note reveal">Veil does not send prompt text or detected values to Veil. The desktop app checks the public GitHub Releases API for update metadata; an installer is downloaded only after a user chooses to install an update. License activation and payment are separate operations handled by the licensing service and Paystack. Full details are in our <a class="link-arrow" href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md">privacy notice</a>.</p>
       </div>
     </section>
 
@@ -124,7 +128,7 @@
           <article class="card reveal reveal-d2"><h3>Safe when something breaks</h3><p>If any check fails, the message is held back. Nothing is sent by accident.</p></article>
           <article class="card reveal"><h3>Encrypted on your computer</h3><p>Settings and keys are protected by Windows (DPAPI). Hidden values are encrypted in memory with AES-256.</p></article>
           <article class="card reveal reveal-d1"><h3>Locked-down console</h3><p>Passwords are hashed with scrypt, logins are rate limited, sessions expire, and computer keys can be revoked instantly.</p></article>
-          <article class="card reveal reveal-d2"><h3>What is not done yet</h3><p>Installers are not code-signed, and there is no Mac or Linux app yet. Read the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md">threat model</a> for every known limit.</p></article>
+          <article class="card reveal reveal-d2"><h3>Known release limitations</h3><p>Installers are not code-signed yet, so operating systems may show first-run warnings. Veil only inspects traffic routed through supported integrations or the optional system proxy; apps that bypass those routes or pin certificates may not be covered. Read the <a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md">threat model</a> for the full list of limits.</p></article>
         </div>
       </div>
     </section>
@@ -193,7 +197,7 @@
           <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
         </div>
         <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#developers">Developers</a></li><li><a href="index.html#console">Veil Console</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
-        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="ai-data-loss-prevention.html">AI data loss prevention</a></li><li><a href="ai-coding-agent-security.html">AI coding-agent security</a></li><li><a href="guides/protect-api-keys-ai-coding-agents.html">Protect API keys in AI agents</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
         <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>

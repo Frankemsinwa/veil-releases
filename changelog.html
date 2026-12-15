@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://veilprivacy.pro/changelog.html" />
   <meta property="og:image" content="https://veilprivacy.pro/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Changelog | Veil" />
+  <meta name="twitter:description" content="Release history and updates for Veil across Windows, macOS, Linux and Veil Console." />
   <meta name="twitter:image" content="https://veilprivacy.pro/assets/og.png" />
   <link rel="icon" href="assets/veil-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +40,8 @@
         <a href="index.html#console">Console</a>
         <a href="index.html#compare">Compare</a>
         <a href="index.html#pricing">Pricing</a>
+        <a href="ai-data-loss-prevention.html">AI DLP</a>
+        <a href="ai-coding-agent-security.html">Coding agents</a>
         <a href="trust.html">Trust</a>
         <a href="changelog.html">Changelog</a>
         <a href="https://github.com/Frankemsinwa/veil-releases#documentation" target="_blank" rel="noopener">Docs</a>
@@ -65,6 +69,28 @@
         </div>
 
         <div class="cl-timeline">
+          <article class="cl-entry reveal" id="v0.3.5">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.3.5</span>
+              <span class="cl-date">2026-12-15</span>
+              <a class="cl-tag-link" href="https://github.com/Frankemsinwa/veil-releases/releases/tag/v0.3.5" target="_blank" rel="noopener">Release</a>
+            </div>
+            <div class="cl-body">
+              <div class="cl-group">
+                <span class="cl-badge cl-added">Added</span>
+                <ul>
+                  <li><b>In-app auto-updater</b>: automatically checks for new Veil releases and prompts you to update directly from the desktop app.</li>
+                </ul>
+              </div>
+              <div class="cl-group">
+                <span class="cl-badge cl-fixed">Fixed</span>
+                <ul>
+                  <li><b>Normal browsing stays fast and online</b>: switched system proxy integration to an AI-only Proxy Auto-Config (<code>/proxy.pac</code>) so only AI provider traffic routes through Veil while the rest of your web traffic goes direct.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
           <article class="cl-entry reveal" id="v0.3.4">
             <div class="cl-meta">
               <span class="cl-ver">v0.3.4</span>
@@ -76,7 +102,7 @@
                 <span class="cl-badge cl-added">Added</span>
                 <ul>
                   <li><b>Windows v0.3.4 release</b> (<code>VeilSetup.exe</code>, <code>Veil.msi</code>, <code>Veil.exe</code>) bundling the <code>veil-prod-2026-12-live</code> license verification key, security hardening, and cross-platform interception support.</li>
-                  <li>macOS and Linux desktop packages are coming soon and go live on January 1st.</li>
+                  <li>macOS and Linux desktop packages are coming soon and are scheduled for January 1, 2027. Windows desktop installers are available now.</li>
                 </ul>
               </div>
             </div>
@@ -253,7 +279,7 @@
           <p>Stops secrets and personal data from leaking into AI tools, right on your computer.</p>
         </div>
         <div><h4>Product</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#developers">Developers</a></li><li><a href="index.html#console">Veil Console</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="download.html">Download</a></li></ul></div>
-        <div><h4>Docs</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="ai-data-loss-prevention.html">AI data loss prevention</a></li><li><a href="ai-coding-agent-security.html">AI coding-agent security</a></li><li><a href="guides/protect-api-keys-ai-coding-agents.html">Protect API keys in AI agents</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener">Getting started</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CLIENTS.md" target="_blank" rel="noopener">Connecting tools</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/DETECTION_COVERAGE.md" target="_blank" rel="noopener">Detection coverage</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/ENTERPRISE_DEPLOYMENT.md" target="_blank" rel="noopener">Enterprise deployment</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/CONSOLE.md" target="_blank" rel="noopener">Console setup</a></li></ul></div>
         <div><h4>Trust</h4><ul><li><a href="trust.html">Trust center</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/SOC2_READINESS.md" target="_blank" rel="noopener">SOC 2 readiness</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/VERIFY_DOWNLOAD.md" target="_blank" rel="noopener">Verify a download</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li></ul></div>
         <div><h4>Releases</h4><ul><li><a href="https://github.com/Frankemsinwa/veil-releases/releases" target="_blank" rel="noopener">All releases</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://github.com/Frankemsinwa/veil-releases/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
       </div>
