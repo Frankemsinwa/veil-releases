@@ -2,6 +2,14 @@
 
 All notable changes to Veil. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.5 - 2026-12-15
+
+### Added
+- **In-app auto-updater** (`app/updater.py`, `app/updater_routes.py`, `app/ui/js/updater.js`): checks GitHub releases and prompts to install new Veil updates directly from the desktop app.
+
+### Fixed
+- **System proxy no longer breaks normal web browsing**: Veil now uses an AI-only Proxy Auto-Config (`/proxy.pac`) via `AutoConfigURL` so only AI provider domains route through `127.0.0.1:8888` while Google Search, Chrome, and OS connectivity checks go `DIRECT`. Also fixed `_handle_plain_http_request` to forward direct plain HTTP requests instead of returning a stub response.
+
 ## 0.3.4 - 2026-12-13
 
 ### Added
